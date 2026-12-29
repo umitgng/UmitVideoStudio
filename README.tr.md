@@ -42,6 +42,8 @@ npm run vs -- render example-001-hello-sun     # filmi çıkarır: out/example/0
 
 İlk çıktıda küçük bir tarayıcı iner (yaklaşık 130 MB). Videoyu canlı izleyip değiştirmek için `npm run dev` yazıp http://localhost:3000 adresini aç. Bütün şablonları görmek için `npm run vs -- example --all` yaz. Bir şey çalışmazsa `npm run vs -- doctor` nedenini söyler.
 
+Her değişiklik Windows ve Linux'ta denenir. Mac'te de çalışacak biçimde yazıldı, ama orada düzenli denenmiyor; uyarlanması gereken bir şey çıkarsa yapay zekâ yardımcın yapabilir, düzeltmeni bize de gönderebilirsin.
+
 ## İçinde ne var?
 
 | Şablon | Ne yapar? | Sen ne getirirsin? |

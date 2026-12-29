@@ -42,6 +42,8 @@ npm run vs -- render example-001-hello-sun     # makes the film: out/example/001
 
 The first render downloads a small browser (about 130 MB). To watch and change the video live, run `npm run dev` and open http://localhost:3000. To see what every template does, run `npm run vs -- example --all`. If something does not work, run `npm run vs -- doctor`.
 
+Every change is tested on Windows and Linux. It is made to run on a Mac too, but is not tested there regularly; if something needs adapting, your agent can do it, and a pull request is welcome.
+
 ## What is in it
 
 | Template | Makes | You bring |
