@@ -6,7 +6,7 @@ Common to all: `"orientation": "landscape"` gives 1920x1080, otherwise a film is
 
 Every template has a `starter.mjs`: `npm run vs -- new <channel>/<no-name> --template=<name>` writes a short video that uses its main features, with a tune, pictures and clips made by code. It is the quickest way to see what a setting does.
 
-- **song-words**: `cues` hold the words, their time and a picture. A cue may have a `move` (jump, duck, left, right) that turns it into a command for the children watching.
+- **song-words**: `cues` hold the words, their time and a picture; `palette` the background colours, the first for the first cue and so on, then from the beginning again. A cue may have a `move` (jump, duck, left, right) that turns it into a command for the children watching.
 - **three-runner**: a 3D run built by code. `actions` are the moves, `lyrics` the captions, `boosts` the fast parts, `goAt` and `finaleAt` the start and the end. `fx` switches glow, sky, reflections, sparkles and vignette; with all of them on a render takes roughly twice as long.
 - **runner**: a looping clip of a path (`path`), obstacles that come from the horizon (`obstacles`), a coach in the corner (`coach`) and closing clips (`scenes`). An obstacle's `pass` is when it reaches the camera: about 0.35 s after a jump command, 0.3 s after a duck, 0.4 s after a side step.
 - **arcade-runner**: like `runner`, in `levels` with a clip each, plus `coins` and a `finale`. Children count along, so the coins on screen must add up to the goal.

@@ -5,7 +5,8 @@
 //     voiceAt     second the recording starts
 //     musicLevel  dB under the voice while it speaks; in the pauses the music comes up by 6 dB
 //     effects     `at` in seconds, `level` in dB against the voice; "sounds:<name>" takes one from your sound library
-// Writes the file video.json names in "audio" (default mix.wav) at -14 LUFS, the loudness YouTube plays at.
+// Writes mix.wav at -14 LUFS, the loudness YouTube plays at, and names it as "audio" in video.json. A song that was named
+// there stays untouched next to it.
 import fs from "node:fs";
 import path from "node:path";
 import { pausesOf } from "./lib/align.mjs";
@@ -28,8 +29,8 @@ if (!fs.existsSync(file)) stop(`No video.json for "${id}": npm run vs -- list`);
 const cfg = readConfig(file);
 const s = cfg.sound;
 if (!s?.voice && !s?.music) stop('video.json has no "sound" yet, for example:\n  "sound": { "voice": "voice.mp3", "music": "music.wav" }');
-const audio = cfg.audio ?? "mix.wav";
-if (!/\.wav$/i.test(audio) || [s.voice, s.music].includes(audio)) stop(`"audio" in video.json is "${audio}": give the mix a name of its own, such as "mix.wav"`);
+const audio = "mix.wav";
+if ([s.voice, s.music, ...(s.effects ?? []).map((e) => e.file)].includes(audio)) stop('"sound" uses mix.wav itself: give that file another name, the mix would replace it');
 
 const SR = 48000;
 const db = (v) => 10 ** (v / 20);
@@ -105,6 +106,9 @@ for (let round = 0; round < 3; round++) {
   final = limit(final.map((v) => v * db(-14 - l)));
 }
 writeWav(path.join(dir, audio), final, SR, 2);
-if (cfg.audio !== audio) writeConfig(file, { ...cfg, audio });
+if (cfg.audio !== audio) {
+  writeConfig(file, { ...cfg, audio });
+  if (cfg.audio) console.log(`"audio" in video.json was ${cfg.audio}, now ${audio}`);
+}
 const at = (name) => `${name}${s[name] ? ` ${s[name]}` : ": none"}`;
 console.log(`${path.relative(root, path.join(dir, audio))}  ${(n / SR).toFixed(1)} s, ${lufs(final).toFixed(1)} LUFS  (${at("voice")}, ${at("music")}, ${(s.effects ?? []).length} effects)`);

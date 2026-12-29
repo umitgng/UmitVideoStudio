@@ -4,9 +4,11 @@ For the AI agent that leads a person through it. The person may never have made 
 
 ## Rules for the whole way
 - **A yes per stage.** The seven stages below come in order. Show the result, ask, wait for a real yes, then write it down with `plan <id> yes <stage> "what exactly"`. Never write a yes that was not given. "You decide" is a yes to your suggestion: write down what you chose.
+- **"Do it all, do not ask me again"** covers look, sound and draft: decide, write down what you chose and why, and go on. It does not cover what nobody has seen yet: `film` gets its yes after they watched the film, and nothing is paid for or published on it.
 - **Suggest, do not interrogate.** Ask everything a stage needs in one message, as a short table with your suggestion for each point, so that "yes" is a full answer.
 - **Words before pictures.** No scene code and no pictures before the idea and the words have a yes. They cost minutes to change; scenes cost hours.
-- **Show, do not describe.** Open pictures and films for the person, or give the full path.
+- **Show, do not describe.** Open pictures and films for the person, and give the full path.
+- **No jargon.** Not "render", "template", "loudness", "ffmpeg", but "make the film", "kind of video", "volume", "a small free helper program". Names of files and commands only when the person has to do something with them.
 - **Cost first.** Before anything paid: the price, what it buys, and the free way. Wait for a yes, every time. An account they pay for already still has credits that run out.
 - **Files from the person** always go to `inbox/`. Open that folder for them, give its full path and the exact file names you expect.
 - **Nothing gets lost.** Do not delete or overwrite their files. An agreed film moves to `out/<channel>/_versions/` by itself when a new one is made.
@@ -47,7 +49,11 @@ Agree on: one sentence that says what happens, who watches, length, upright or w
   Something else: tell them it needs a template of its own ([templates.md](../templates.md)) and is a bigger job. Talking cartoon characters are on the [roadmap](../roadmap.md), not here yet.
 - See `npm run vs -- example --all` when they want to compare.
 
-Then: `npm run vs -- plan new <channel>/<no-name> "the sentence"`, `plan <id> yes idea "30 s, upright, story-clips, Turkish, for adults"`.
+Then write it down. A video's folder begins with a three-digit number, plain letters without accents:
+```bash
+npm run vs -- plan new stories/001-old-lamp "the sentence"
+npm run vs -- plan stories-001-old-lamp yes idea "30 s, upright, story-clips, Turkish, for adults"
+```
 
 ## 2. words
 Write `channels/<channel>/<no-name>/script.md`: exactly what is said or sung.
@@ -74,6 +80,7 @@ Write down the style in one sentence with its yes; you will need it for every la
   1. `npm run vs -- words <id>` puts the script on the recording. Check the `LOOK` lines, then `--apply` writes the caption times and the length.
   2. Music: `npm run vs -- tune <id> --mood=calm` (free), or their own: `"music": "music.mp3"`.
   3. `npm run vs -- mix <id>`: music goes down while the voice speaks, everything at YouTube's loudness.
+- **A spoken rhyme instead of a song**, when nobody sings and nothing may be paid: `song-words` with a voice works like a story. `words <id>` prints when each line is said; write these times into `cues` (`at`), one cue a line, then `tune` with `--mood=happy` and `mix`.
 - **A song:** it goes in as `song.mp3`, `"audio"` in `video.json`. `npm run vs -- bpm <id>` measures the tempo. Times of the words: by listening together in Studio (`npm run dev`), or `transcribe <id>` (a large optional download; ask first).
 - The best voice may be their own: a phone in a quiet room with a blanket over the head is enough.
 - The voice of the computer (`voice-draft.wav`) is for drafts. Do not publish it.
@@ -82,8 +89,13 @@ Let them listen before asking for the yes.
 
 ## 5. draft
 Now place the pictures on the words: a shot begins with the sentence it shows (`words` prints the times), and what the voice says is in the picture.
-- Look at `frames` yourself first and repair what you see. Then `npm run vs -- render <id>`; without a yes it goes to `out/<channel>/_drafts/`.
-- `npm run vs -- qa <id>` and `npm run vs -- sheet <id>` (both need a full ffmpeg, [commands.md](../commands.md)); look at the page with the six questions in [craft.md](../craft.md).
+- Look at `frames` yourself first and repair what you see:
+  - Does everything stand out from its background? A green leaf on a green ground is not there. Put the thing on a pale shade, or give it a wide light edge.
+  - Does the figure do something else in every scene? The same pose nine times looks like a slide show: draw two or three poses, let it hold, jump, point, look.
+  - Does the main thing fill the picture? On a phone a small figure in the middle is lost.
+  - Is every text inside the picture and readable at a third of the size?
+- Then `npm run vs -- render <id>`; without a yes it goes to `out/<channel>/_drafts/`.
+- `npm run vs -- qa <id>` and `npm run vs -- sheet <id>` (both need the free program ffmpeg: offer once to install it, [commands.md](../commands.md); without it look at `frames` more closely); look at the page with the six questions in [craft.md](../craft.md).
 - Give the draft with your own honest remarks: what works, what you would still change. Ask for theirs as "when, what": "0:12, the boat is too small".
 - Repeat until they say yes. Something earlier changes after all? `plan <id> back words "why"` opens that stage and the later ones again.
 
