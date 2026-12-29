@@ -51,7 +51,7 @@ const voices = () => {
     return r.status === 0 ? r.stdout.trim().split(/\r?\n/).filter(Boolean).map((l) => l.split("\t")).map(([name, lang]) => ({ name, lang })) : [];
   }
   if (process.platform === "darwin")
-    return [...(run("say", ["-v", "?"]).stdout ?? "").matchAll(/^(.+?)\s{2,}([a-z]{2,3}[_-]\w+)/gm)].map((m) => ({ name: m[1].trim(), lang: m[2].replace("_", "-") }));
+    return [...(run("say", ["-v", "?"]).stdout ?? "").matchAll(/^(.+?)\s+([a-z]{2,3}[_-]\w+)\s+#/gm)].map((m) => ({ name: m[1].trim(), lang: m[2].replace("_", "-") }));
   return [...(run("espeak-ng", ["--voices"]).stdout ?? "").matchAll(/^\s*\d+\s+(\S+)\s+\S+\s+(\S+)/gm)].map((m) => ({ name: m[1], lang: m[1] }));
 };
 const NONE = {
@@ -76,7 +76,11 @@ const cfg = fs.existsSync(file) ? readConfig(file) : undefined;
 const me = path.join(root, "me.local.json");
 const lang = option("lang") ?? cfg?.language ?? (fs.existsSync(me) ? readConfig(me).language : undefined) ?? "en";
 const wanted = option("name")?.toLowerCase();
-const voice = all.find((v) => (wanted ? v.name.toLowerCase().includes(wanted) : v.lang.toLowerCase().startsWith(lang)));
+// macOS lists its joke voices among the others, and espeak its accents in alphabetical order
+const JOKES = /^(Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Fred|Good News|Jester|Junior|Kathy|Organ|Ralph|Superstar|Trinoids|Whisper|Wobble|Zarvox)\b/;
+const rank = (v) => (process.platform === "darwin" && JOKES.test(v.name) ? 9 : 0) + (/premium|enhanced/i.test(v.name) ? 0 : 1) + (["en-us", "en-gb", lang, `${lang}-${lang}`].includes(v.lang.toLowerCase()) ? 0 : 2);
+const fits = all.filter((v) => (wanted ? v.name.toLowerCase().includes(wanted) : v.lang.toLowerCase().split(/[-_]/)[0] === lang.toLowerCase().split("-")[0]));
+const voice = fits.sort((a, b) => rank(a) - rank(b))[0];
 if (!voice) stop(`This computer has no ${wanted ? `voice "${wanted}"` : `"${lang}" voice`}. ${all.length ? `It has: ${all.map((v) => `${v.name} (${v.lang})`).join(", ")}. ` : ""}More: ${NONE}`);
 
 const lines = [];
@@ -87,18 +91,18 @@ const rate = Math.min(2, Math.max(0.5, Number(option("rate") ?? 1) || 1));
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "vs-voice-"));
 const out = path.join(dir, "voice-draft.wav");
 try {
-  const said = path.join(tmp, process.platform === "darwin" ? "voice.aiff" : "voice.wav");
+  const said = path.join(tmp, "voice.wav");
   const read = path.join(tmp, "text.txt");
   fs.writeFileSync(read, text);
   const r =
     process.platform === "win32"
       ? windows({ VS_TEXT: read, VS_NAME: voice.name, VS_RATE: String(rate), VS_OUT: said })
       : process.platform === "darwin"
-        ? run("say", ["-v", voice.name, "-r", String(Math.round(175 * rate)), "-f", read, "-o", said])
+        ? run("say", ["-v", voice.name, "-r", String(Math.round(175 * rate)), "-f", read, "-o", said, "--file-format=WAVE", "--data-format=LEI16@22050"])
         : run("espeak-ng", ["-v", voice.name, "-s", String(Math.round(160 * rate)), "-f", read, "-w", said]);
   if (r.status !== 0 || !fs.existsSync(said)) stop(`the computer's voice failed: ${(r.stderr || String(r.error ?? "")).trim().split("\n")[0]}`);
   const c = remotion(["ffmpeg", "-y", "-loglevel", "error", "-i", said, "-ac", "1", "-ar", "48000", "-c:a", "pcm_s16le", out], { quiet: true });
-  if (c.status !== 0) stop(`could not write ${path.relative(root, out)}`);
+  if (c.status !== 0) stop(`could not write ${path.relative(root, out)}: ${(c.stderr ?? "").toString().trim().split("\n")[0]}`);
 } finally {
   fs.rmSync(tmp, { recursive: true, force: true });
 }
