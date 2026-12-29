@@ -59,7 +59,7 @@ if (!flag("reuse", false) || !existsSync(checkBundle)) {
 const tBundle = Date.now();
 
 const browser = await openBrowser("chrome", { chromiumOptions });
-const composition = await selectComposition({ serveUrl, id, puppeteerInstance: browser, chromiumOptions });
+const composition = await selectComposition({ serveUrl, id, puppeteerInstance: browser, chromiumOptions, logLevel: "error" });
 rmSync(outDir, { recursive: true, force: true });
 mkdirSync(outDir, { recursive: true });
 
@@ -75,7 +75,7 @@ await Promise.all(
   Array.from({ length: Math.min(jobs, queue.length) }, async () => {
     while (queue.length) {
       const frame = queue.shift();
-      await renderStill({ serveUrl, composition, frame, output: fileOf(frame), imageFormat: "jpeg", scale, puppeteerInstance: browser, chromiumOptions });
+      await renderStill({ serveUrl, composition, frame, output: fileOf(frame), imageFormat: "jpeg", scale, puppeteerInstance: browser, chromiumOptions, logLevel: "error" });
     }
   }),
 );
@@ -92,7 +92,7 @@ if (files.length) {
     files.map(async (f, i) => {
       const label = Buffer.from(
         `<svg width="${w}" height="${h}"><rect x="6" y="6" width="96" height="34" rx="6" fill="rgba(0,0,0,0.65)"/>` +
-          `<text x="14" y="31" font-family="Arial" font-size="22" font-weight="bold" fill="#fff">${path.basename(f, ".jpg").replace(/^f0*/, "") || "0"}</text></svg>`,
+          `<text x="14" y="31" font-family="Arial, sans-serif" font-size="22" font-weight="bold" fill="#fff">${path.basename(f, ".jpg").replace(/^f0*/, "") || "0"}</text></svg>`,
       );
       const input = await sharp(f).resize(w, h).composite([{ input: label }]).toBuffer();
       return { input, left: (i % cols) * w, top: Math.floor(i / cols) * h };

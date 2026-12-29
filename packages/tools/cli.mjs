@@ -9,13 +9,13 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const GROUPS = {
   setup: {
     doctor: ["doctor.mjs", "is this computer ready? checks Node, packages, browser, ffmpeg, videos"],
-    example: ["example.mjs", "write a small example video (its own tune and pictures, made by code)"],
+    example: ["example.mjs", "write a small example video, all made by code; --all: one of every template"],
     studio: ["studio.mjs", "open the live preview at http://localhost:3000 (also: npm run dev)"],
     link: ["link.mjs", "keep videos and films outside this folder (videostudio.local.json)"],
   },
   videos: {
     list: ["list.mjs", "videos with their templates, and lab experiments"],
-    new: ["new.mjs", "new video folder from a similar one: new <channel>/<no-name> --from=<video-id>"],
+    new: ["new.mjs", "a new video, ready to render: new <channel>/<no-name> --template=<name> (or --from=<video-id>)"],
     render: ["render.mjs", "make the film, sound set to -14 LUFS: render <id|channel> [--crf=21] [--out=file] [--keep-sound]"],
     frames: ["frames.mjs", 'look at frames before rendering: frames <id> "0-359:30" [--scale] [--reuse]'],
     qa: ["qa.mjs", "check a finished film: loudness, frozen or black picture, a Short's opening: qa <id|file.mp4>"],

@@ -12,14 +12,26 @@ jobs:
       matrix:
         os: [ubuntu-latest, windows-latest, macos-latest]
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 20
+    timeout-minutes: 25
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
       - run: npm ci
       - run: npm run typecheck
-      - run: npm run vs -- example
-      - run: npm run vs -- frames example-001-hello-sun "0,120,240"
+      # one video of every template, a frame of each, and one whole film
+      - run: npm run vs -- example --all
+      - run: npm run vs -- smoke
+      - run: npm run vs -- render example-001-hello-sun
+      - run: npm run vs -- bpm example-001-hello-sun
+      - run: npm run vs -- doctor
+        if: always()
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: frames-${{ matrix.os }}
+          path: .remotion/smoke/new
+          include-hidden-files: true
+          retention-days: 7

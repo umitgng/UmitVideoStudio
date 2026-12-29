@@ -1,6 +1,6 @@
 import React from "react";
 import { AbsoluteFill, Img, spring, useVideoConfig } from "remotion";
-import { SeamlessSequence } from "../../packages/core";
+import { BIG_FONT, SeamlessSequence } from "../../packages/core";
 import type { Action, Move } from "./schema";
 
 /** Upright window, so the coach fits head to toe. */
@@ -135,7 +135,7 @@ export const CoachBox: React.FC<Props> = ({ t, bpm, actions, run, idle, poses, b
           }}
         >
           <Arrow move={action.move} size={56} />
-          <span style={{ fontFamily: "'Arial Black', 'Segoe UI', sans-serif", fontWeight: 900, fontSize: 52, color: INK, letterSpacing: 1 }}>
+          <span style={{ fontFamily: BIG_FONT, fontWeight: 900, fontSize: 52, color: INK, letterSpacing: 1 }}>
             {look.label}
           </span>
         </div>

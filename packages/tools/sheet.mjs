@@ -89,7 +89,7 @@ const label = (t) => {
   const text = `${Math.floor(t / 60)}:${(t % 60).toFixed(1).padStart(4, "0")}`;
   return Buffer.from(
     `<svg width="${w}" height="${h}"><rect x="6" y="6" width="74" height="26" rx="5" fill="rgba(0,0,0,0.65)"/>` +
-      `<text x="13" y="25" font-family="Arial" font-size="17" font-weight="bold" fill="#fff">${text}</text></svg>`,
+      `<text x="13" y="25" font-family="Arial, sans-serif" font-size="17" font-weight="bold" fill="#fff">${text}</text></svg>`,
   );
 };
 const tiles = await Promise.all(

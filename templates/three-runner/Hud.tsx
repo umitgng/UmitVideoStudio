@@ -1,5 +1,6 @@
 import React from "react";
 import { AbsoluteFill, interpolate, random, spring } from "remotion";
+import { BIG_FONT } from "../../packages/core";
 import type { Motion } from "./motion";
 import type { Action, ThreeRunnerProps } from "./schema";
 import { NEON } from "./World";
@@ -10,7 +11,7 @@ const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 type H = { t: number; total: number; fps: number; width: number; height: number; m: Motion; p: ThreeRunnerProps };
 
 const outlined = (size: number, color = "#ffe600"): React.CSSProperties => ({
-  fontFamily: "'Arial Black', 'Segoe UI Black', sans-serif",
+  fontFamily: BIG_FONT,
   fontWeight: 900,
   fontSize: size,
   lineHeight: 1,

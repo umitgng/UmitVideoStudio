@@ -16,7 +16,7 @@ npm run vs -- example                          # küçük bir örnek video yazar
 npm run vs -- render example-001-hello-sun     # filmi çıkarır: out/example/001-hello-sun.mp4
 ```
 
-İlk çıktıda küçük bir tarayıcı iner (yaklaşık 100 MB). Videoyu canlı izleyip değiştirmek için `npm run dev` yazıp http://localhost:3000 adresini aç. Bir şey çalışmazsa `npm run vs -- doctor` nedenini söyler.
+İlk çıktıda küçük bir tarayıcı iner (yaklaşık 100 MB). Videoyu canlı izleyip değiştirmek için `npm run dev` yazıp http://localhost:3000 adresini aç. Bütün şablonları görmek için `npm run vs -- example --all` yaz. Bir şey çalışmazsa `npm run vs -- doctor` nedenini söyler.
 
 ## İçinde ne var?
 
@@ -27,7 +27,7 @@ npm run vs -- render example-001-hello-sun     # filmi çıkarır: out/example/0
 | `runner` | çekilmiş bir yolda birinci şahıs koşu | şarkı, yol klibi, resimler |
 | `arcade-runner` | seviyeli, altın toplamalı atari koşusu | şarkı, seviye başına klip, resimler |
 | `sky-dance` | bulutların üstünde uçuş, harfler, donma dansı | şarkı |
-| `stage-dance` | sahnede dans eden 3B ekip | şarkı, ücretsiz KayKit modelleri |
+| `stage-dance` | sahnede dans eden 3B ekip | şarkı (istersen ücretsiz KayKit modelleri) |
 | `story-clips` | kısa kliplerle anlatılan, altyazılı hikâye | karıştırılmış anlatım sesi, klipler |
 
 Yanlarında: tempo ölçümü, çıktıdan önce kare kontrolü, bitmiş film kontrolü (ses seviyesi, donmuş ya da siyah görüntü, Shorts açılışı), filmin tek sayfalık özeti, arka plan temizleme ve ses kitaplığı.

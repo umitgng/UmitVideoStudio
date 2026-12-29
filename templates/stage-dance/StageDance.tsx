@@ -3,9 +3,10 @@ import { AbsoluteFill, Audio, CalculateMetadataFunction, Sequence, staticFile, u
 import { getAudioDurationInSeconds } from "@remotion/media-utils";
 import { ThreeCanvas } from "@remotion/three";
 import { usePixelFont } from "../../packages/dance";
+import { fileExists } from "../../packages/core";
 import { PostFx } from "../../packages/core/Fx";
 import { Hud } from "./Hud";
-import { CameraRig, Crew, Fireflies, Hills, Sky, Stage } from "./Scene";
+import { CLIPS, CameraRig, Crew, modelOf, Fireflies, Hills, Sky, Stage } from "./Scene";
 import type { StageDanceProps } from "./schema";
 import { makeTimeline, win } from "./timeline";
 
@@ -13,7 +14,7 @@ import { makeTimeline, win } from "./timeline";
 // up as cards, and the music really stops on FREEZE. Moves come from packages/dance, a few of them,
 // repeated (easy → harder → easy). Calm palette on purpose.
 
-type Props = StageDanceProps & { songSeconds?: number };
+type Props = StageDanceProps & { songSeconds?: number; models?: boolean };
 const FX = { bloom: true, sky: true, reflections: false, sparkles: false, vignette: true };
 
 export const StageDance: React.FC<Props> = (p) => {
@@ -59,7 +60,7 @@ export const StageDance: React.FC<Props> = (p) => {
         <Hills />
         <Stage {...sp} />
         <Fireflies v={v} />
-        <Crew {...sp} />
+        <Crew {...sp} models={p.models ?? false} />
         <PostFx fx={FX} />
       </ThreeCanvas>
       <Hud c={c} fps={fps} width={width} height={height} tl={tl} p={p} />
@@ -70,6 +71,9 @@ export const StageDance: React.FC<Props> = (p) => {
 export const calculateStageDanceMetadata: CalculateMetadataFunction<Props> = async ({ props }) => {
   const fps = 30;
   const songSeconds = await getAudioDurationInSeconds(staticFile(`${props.assetDir}/${props.audio}`));
+  // without the KayKit files the pixel crew of packages/dance takes the stage
+  let models = props.crew.length > 0;
+  for (const file of [...CLIPS, ...props.crew.map(modelOf)]) models = models && (await fileExists(file)); // stops asking at the first gap
   const holds = props.freezes.reduce((s, f) => s + (f.hold ?? 3), 0);
   const landscape = props.orientation === "landscape";
   return {
@@ -77,6 +81,6 @@ export const calculateStageDanceMetadata: CalculateMetadataFunction<Props> = asy
     durationInFrames: Math.ceil((songSeconds + holds) * fps),
     width: landscape ? 1920 : 1080,
     height: landscape ? 1080 : 1920,
-    props: { ...props, songSeconds },
+    props: { ...props, songSeconds, models },
   };
 };

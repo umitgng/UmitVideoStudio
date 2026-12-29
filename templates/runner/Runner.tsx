@@ -1,7 +1,7 @@
 import React from "react";
 import { AbsoluteFill, Audio, CalculateMetadataFunction, Img, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { getAudioDurationInSeconds, getVideoMetadata } from "@remotion/media-utils";
-import { SeamlessClip, fileExists, isVideoFile } from "../../packages/core";
+import { BIG_FONT, SeamlessClip, fileExists, isVideoFile } from "../../packages/core";
 import { cameraAt, pathTime } from "./camera";
 import { CoachBox, type Pose, type RunLoop } from "./CoachBox";
 import { Lyrics } from "./Lyrics";
@@ -46,7 +46,7 @@ export const Runner: React.FC<RunnerProps> = (props) => {
           <AbsoluteFill style={{ alignItems: "center", justifyContent: "flex-end", paddingBottom: 120 }}>
             <div
               style={{
-                fontFamily: "'Arial Black', 'Segoe UI', sans-serif", fontWeight: 900, fontSize: 170, color: "#ffd60a",
+                fontFamily: BIG_FONT, fontWeight: 900, fontSize: 170, color: "#ffd60a",
                 WebkitTextStroke: "18px #1d1440", paintOrder: "stroke fill", textShadow: "0 12px 0 rgba(0,0,0,0.35)",
                 opacity: Math.min(1, u / 0.6), transform: `scale(${0.85 + 0.15 * Math.min(1, u / 0.6)}) rotate(-3deg)`,
               }}

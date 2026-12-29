@@ -9,11 +9,11 @@
 // Whisper output is saved next to the video as whisper.json (git-ignored). The model must already be installed:
 //   npm install --no-save @remotion/whisper-webgpu@4.0.551 @huggingface/transformers@4.2.0     (the Whisper packages, large)
 //   npx remotion whisper install small.en                                                      (the model, 586 MB)
-import { spawnSync } from "node:child_process";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 import { readConfig, writeConfig } from "./lib/config.mjs";
+import { remotion } from "./lib/remotion.mjs";
 import { videoDir } from "./lib/public.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
@@ -56,21 +56,18 @@ audioFile ??= path.join(dir, config.audio);
 if (!existsSync(audioFile)) die(`Audio file missing: ${audioFile}`);
 
 // ---------- Whisper ----------
-const run = (command, capture = false) =>
-  spawnSync(command, { cwd: ROOT, shell: true, encoding: "utf8", stdio: capture ? ["ignore", "pipe", "pipe"] : "inherit" });
-
 const rawFile = path.join(dir, "whisper.json");
 const reuse = flag("reuse");
 if (reuse && !existsSync(rawFile)) die(`--reuse needs a previous run: ${path.relative(ROOT, rawFile)} not found`);
-const listing = reuse ? { status: 0, stdout: "" } : run("npx remotion whisper ls", true);
+const listing = reuse ? { status: 0, stdout: "" } : remotion(["whisper", "ls"], { quiet: true });
 if (listing.status !== 0) die(`Whisper is not usable: ${(listing.stderr || listing.stdout).trim().split("\n")[0]}`);
 // eslint-disable-next-line no-control-regex
 const row = listing.stdout.replace(/\u001b\[[0-9;]*m/g, "").split("\n").find((l) => l.trim().split(/\s+/)[0] === model);
 if (!reuse && !row) die(`Unknown model "${model}". See: npx remotion whisper ls`);
 if (!reuse && /not installed/i.test(row)) die(`Model "${model}" is not installed (${row.trim().split(/\s{2,}/)[1] ?? "large"} download).\nInstall it first: npx remotion whisper install ${model}`);
 
-const langArg = lang === "en" && model.endsWith(".en") ? "" : ` --language ${lang}`;
-const result = reuse ? { status: 0 } : run(`npx remotion whisper transcribe "${audioFile}" --raw --model ${model}${langArg} --output "${rawFile}" --quiet`);
+const langArg = lang === "en" && model.endsWith(".en") ? [] : ["--language", String(lang)];
+const result = reuse ? { status: 0 } : remotion(["whisper", "transcribe", audioFile, "--raw", "--model", String(model), ...langArg, "--output", rawFile, "--quiet"]);
 if (result.status !== 0) die("Whisper failed (see output above).");
 const heard = JSON.parse(readFileSync(rawFile, "utf8")).words.map((w) => ({ text: w.text.trim(), start: w.startInSeconds, end: w.endInSeconds }));
 

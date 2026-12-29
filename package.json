@@ -5,13 +5,18 @@
   "private": true,
   "description": "From an idea to a finished YouTube Short or long video, made with code: Remotion templates, 3D scenes and the tools around them.",
   "author": "umitgng",
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "dev": "node packages/tools/studio.mjs",
     "vs": "node packages/tools/cli.mjs",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@fontsource/archivo-black": "6.0.0",
+    "@fontsource/gelasio": "6.0.1",
+    "@fontsource/open-sans": "6.0.1",
     "@fontsource/press-start-2p": "5.3.1",
     "@react-three/drei": "10.7.9",
     "@react-three/fiber": "9.8.2",
@@ -35,5 +40,7 @@
     "@types/three": "0.187.0",
     "typescript": "7.1.2"
   },
-  "overrides": { "sharp": "$sharp" }
+  "overrides": {
+    "sharp": "$sharp"
+  }
 }

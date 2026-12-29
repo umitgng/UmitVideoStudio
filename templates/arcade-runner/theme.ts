@@ -1,3 +1,4 @@
+import { BIG_FONT } from "../../packages/core";
 import type { Move } from "./schema";
 
 /** 2D pop-punk arcade palette. */
@@ -6,7 +7,7 @@ export const C = {
 };
 /** Letter colours of the titles. */
 export const RAINBOW = [C.pink, "#FF9F1C", C.yellow, C.acid, C.cyan, "#B86BFF"];
-export const FONT = "'Arial Black', 'Segoe UI', sans-serif";
+export const FONT = BIG_FONT;
 /** Text and HUD stay this far from the left and right frame edges. */
 export const SAFE = 96;
 

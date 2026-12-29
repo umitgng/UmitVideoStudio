@@ -16,7 +16,7 @@ npm run vs -- example                          # writes a small example video: i
 npm run vs -- render example-001-hello-sun     # makes the film: out/example/001-hello-sun.mp4
 ```
 
-The first render downloads a small browser (about 100 MB). To watch and change the video live, run `npm run dev` and open http://localhost:3000. If something does not work, run `npm run vs -- doctor`.
+The first render downloads a small browser (about 100 MB). To watch and change the video live, run `npm run dev` and open http://localhost:3000. To see what every template does, run `npm run vs -- example --all`. If something does not work, run `npm run vs -- doctor`.
 
 ## What is in it
 
@@ -27,7 +27,7 @@ The first render downloads a small browser (about 100 MB). To watch and change t
 | `runner` | a first-person run through a filmed path | song, a path clip, pictures |
 | `arcade-runner` | an arcade game run with levels and coins | song, a clip per level, pictures |
 | `sky-dance` | a flight over the clouds, letters and freeze dance | song |
-| `stage-dance` | a 3D crew dancing on a stage | song, free KayKit models |
+| `stage-dance` | a 3D crew dancing on a stage | song (free KayKit models if you like) |
 | `story-clips` | a narrated story from short clips, with captions | narration mix, clips |
 
 Around them: tempo measuring, frame checks before rendering, a check of the finished film (loudness, frozen or black picture, the opening of a Short), a one-page view of a whole film, background removal and a sound library.

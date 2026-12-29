@@ -7,5 +7,6 @@ export { PopWord } from "./PopWord";
 export { SeamlessClip } from "./SeamlessClip";
 export { SeamlessSequence } from "./SeamlessSequence";
 export { useAudioLevel } from "./useAudioLevel";
+export { BIG_FONT, STORY_FONT, TEXT_FONT } from "./fonts";
 export { fileExists } from "./fileExists";
 export { defineTemplate, sizeFromOrientation, PORTRAIT, LANDSCAPE, type TemplateDef, type LabDef, type Size } from "./template";

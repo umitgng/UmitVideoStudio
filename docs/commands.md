@@ -6,9 +6,10 @@
 |---|---|
 | `npm run dev` | Remotion Studio at http://localhost:3000: live preview and settings of every video |
 | `npm run vs -- doctor` | checks the computer; only `FAIL` lines need fixing |
-| `npm run vs -- example` | writes the example video |
+| `npm run vs -- example` | writes a small example video; `--all` writes one of every template, all made by code |
 | `npm run vs -- list` | videos and templates |
-| `npm run vs -- new <channel>/<no-name> --from=<id>` | a new video from a similar one, for example `new songs/001-rainy-day --from=example-001-hello-sun` |
+| `npm run vs -- new <channel>/<no-name> --template=<name>` | a new video that renders at once, with a stand-in tune and pictures to replace, for example `new songs/001-rainy-day --template=song-words` |
+| `npm run vs -- new <channel>/<no-name> --from=<id>` | a new video with the settings of a similar one, without its song and pictures |
 | `npm run vs -- frames <id> "0-359:30"` | draws every 30th frame and a contact sheet, before you render |
 | `npm run vs -- render <id>` | the film; `--out=<file>` for a draft, `--crf=<n>` for quality (lower is better and bigger) |
 | `npm run vs -- qa <id>` | checks a finished film; exit code 1 when it finds a problem. `LOOK` lines are to weigh, not errors |

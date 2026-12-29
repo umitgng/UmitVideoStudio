@@ -1,4 +1,5 @@
 import React from "react";
+import { BIG_FONT } from "./fonts";
 import { spring, useCurrentFrame, useVideoConfig } from "remotion";
 
 type Props = {
@@ -26,7 +27,7 @@ export const PopWord: React.FC<Props> = ({ text, from = 0, size = 130, color = "
         color,
         fontSize: size,
         fontWeight: 900,
-        fontFamily: "'Arial Black', 'Segoe UI', sans-serif",
+        fontFamily: BIG_FONT,
         textAlign: "center",
         lineHeight: 1.05,
         padding: "0 60px",

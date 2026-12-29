@@ -9,8 +9,8 @@
 //                 set right after the render; the picture is not touched. Labs are left alone.
 // The project is bundled once and every video renders from that bundle. The bundle links to the media of
 // the videos being rendered (nothing is copied).
-import { spawnSync } from "node:child_process";
 import { hasFfmpeg, levelFilm } from "./lib/media.mjs";
+import { remotion } from "./lib/remotion.mjs";
 import { bundleDir, clearBundle, scopedPublicDir, splitId } from "./lib/public.mjs";
 import { listLabs, listVideos } from "./lib/videos.mjs";
 
@@ -28,7 +28,7 @@ if (!arg || !/^[a-z0-9-]+$/.test(arg) || !Number.isInteger(crf) || crf < 1 || cr
 
 const all = listVideos();
 const ids = [...all.map((v) => v.id), ...listLabs()];
-const targets = ids.filter((id) => id === arg || (!arg.startsWith("lab-") && !id.startsWith("lab-") && id.startsWith(`${arg}-`)));
+const targets = ids.includes(arg) ? [arg] : all.filter((v) => v.channel === arg).map((v) => v.id);
 if (targets.length === 0) {
   console.error(`No video matches "${arg}". Known: ${ids.join(", ")}`);
   process.exit(1);
@@ -38,11 +38,9 @@ if (outOverride && targets.length > 1) {
   process.exit(1);
 }
 
-const q = (s) => `"${s}"`;
 const run = (cmd) => {
   const t = Date.now();
-  // one command string, npx needs a shell on Windows
-  const r = spawnSync(`npx remotion ${cmd.join(" ")}`, { stdio: "inherit", shell: true });
+  const r = remotion(cmd);
   if (r.status !== 0) process.exit(r.status ?? 1);
   return (Date.now() - t) / 1000;
 };
@@ -50,14 +48,14 @@ const run = (cmd) => {
 console.log(`== bundle -> ${bundleDir}`);
 clearBundle();
 const publicDir = scopedPublicDir(targets);
-const bundleSec = run(["bundle", "--out-dir", q(bundleDir), "--public-dir", q(publicDir)]);
+const bundleSec = run(["bundle", "--out-dir", bundleDir, "--public-dir", publicDir]);
 const times = [`bundle ${bundleSec.toFixed(1)} s`];
 
 for (const id of targets) {
   const [channel, name] = splitId(id);
   const outFile = outOverride ?? `out/${channel}/${name}.mp4`;
   console.log(`\n== ${id} -> ${outFile} (crf ${crf})`);
-  times.push(`${id} ${run(["render", q(bundleDir), id, q(outFile), `--crf=${crf}`]).toFixed(1)} s`);
+  times.push(`${id} ${run(["render", bundleDir, id, outFile, `--crf=${crf}`]).toFixed(1)} s`);
   if (id.startsWith("lab-") || args.includes("--keep-sound")) continue;
   if (!hasFfmpeg()) {
     console.log("sound not checked: no full ffmpeg (npm run vs -- doctor)");

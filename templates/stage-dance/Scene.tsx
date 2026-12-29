@@ -2,7 +2,7 @@ import React, { useMemo } from "react";
 import * as THREE from "three";
 import { random, staticFile } from "remotion";
 import { useThree } from "@react-three/fiber";
-import { RiggedDancer } from "../../packages/dance";
+import { CREW, Character, RiggedDancer } from "../../packages/dance";
 import type { StageDanceProps } from "./schema";
 import { smooth, win, type Clock, type Timeline } from "./timeline";
 
@@ -12,7 +12,8 @@ import { smooth, win, type Clock, type Timeline } from "./timeline";
 export type SceneProps = { c: Clock; v: number; tl: Timeline; p: StageDanceProps; portrait: boolean };
 
 const KK = "_models/kaykit";
-const CLIPS = ["General", "Simulation", "MovementBasic"].map((n) => staticFile(`${KK}/animations/Rig_Medium_${n}.glb`));
+export const CLIPS = ["General", "Simulation", "MovementBasic"].map((n) => staticFile(`${KK}/animations/Rig_Medium_${n}.glb`));
+export const modelOf = (name: string) => staticFile(`${KK}/characters/${name}.glb`);
 const LED_COLORS = ["#ff5fc8", "#ffb347", "#3fd8ff", "#9b6bff", "#5fe08a"];
 
 /** Front leader, two at the sides, one on a riser at the back. */
@@ -236,16 +237,22 @@ export const Fireflies: React.FC<{ v: number }> = ({ v }) => {
   );
 };
 
-export const Crew: React.FC<SceneProps> = ({ c, tl, p }) => {
+export const Crew: React.FC<SceneProps & { models: boolean }> = ({ c, v, tl, p, models }) => {
   const clip = tl.clipAt(c);
   return (
     <group>
-      {p.crew.map((name, i) => {
+      {(p.crew.length ? p.crew : CREW.map((k) => k.name)).map((name, i) => {
         const { pose, wobble } = tl.crewPose(c, i === p.lateFreezer);
         const [x, y, z] = SLOTS[i];
         return (
           <group key={name + i} position={[x, y + 0.12, z]} rotation={[0, 0, (wobble * Math.PI) / 180]}>
-            <RiggedDancer url={staticFile(`${KK}/characters/${name}.glb`)} clipUrls={CLIPS} pose={pose} clip={clip} facing={x * -6} />
+            {models ? (
+              <RiggedDancer url={modelOf(name)} clipUrls={CLIPS} pose={pose} clip={clip} facing={x * -6} />
+            ) : (
+              <group scale={0.82}>
+                <Character spec={CREW[i]} pose={pose} t={v} position={[0, 0, 0]} facing={x * -6} />
+              </group>
+            )}
           </group>
         );
       })}

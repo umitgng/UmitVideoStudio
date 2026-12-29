@@ -1,8 +1,8 @@
 import React from "react";
 import { AbsoluteFill, spring, useVideoConfig } from "remotion";
+import { BIG_FONT as FONT } from "../../packages/core";
 import type { Action } from "./schema";
 
-const FONT = "'Arial Black', 'Segoe UI', sans-serif";
 const INK = "#1d1440";
 
 type Line = { at: number; text: string; call: boolean };

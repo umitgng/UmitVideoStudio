@@ -46,8 +46,8 @@ export const stageDanceSchema = z.object({
   /** Big title while the moon rises, until `titleUntil`. */
   title: z.string().default("MOON DISCO"),
   titleUntil: z.number().min(0).default(2.6),
-  /** KayKit character names (channels/_models/kaykit/characters/<name>.glb); the first one leads in front. */
-  crew: z.array(z.string()).min(1).max(4).default(["Mage", "Knight", "Ranger", "Rogue"]),
+  /** KayKit character names (channels/_models/kaykit/characters/<name>.glb); the first one leads in front. Empty: our own blocky crew. */
+  crew: z.array(z.string()).max(4).default(["Mage", "Knight", "Ranger", "Rogue"]),
   /** Index of the funny one who freezes a moment late and wobbles. */
   lateFreezer: z.number().int().min(-1).default(1),
   freezes: z.array(freezeSchema).default([]),

@@ -13,6 +13,16 @@ export const COUNTER = { x: 1920 - SAFE - COUNTER_WIDTH + 48, y: TOP + 48 };
 const REST: Motion = { up: 0, crouch: 0, duck: 0, side: 0, fist: 0 };
 const POINT = { jump: [0, -1], hit: [0, -1], duck: [0, 1], left: [-1, 0], right: [1, 0] };
 
+/** A fist seen from the front, for the punch. */
+const Fist: React.FC<{ size: number }> = ({ size }) => (
+  <svg width={size} height={size} viewBox="0 0 100 100" fill={C.white} stroke={C.ink} strokeWidth="7" strokeLinejoin="round">
+    <path d="M30 70 h42 v24 h-42 z" />
+    <path d="M12 40 a12 12 0 0 1 12 -12 h54 a12 12 0 0 1 12 12 v18 a20 20 0 0 1 -20 20 h-38 a20 20 0 0 1 -20 -20 z" />
+    {[14, 33, 52, 71].map((x) => <rect key={x} x={x} y="12" width="18" height="38" rx="9" />)}
+    <rect x="10" y="50" width="50" height="17" rx="8.5" />
+  </svg>
+);
+
 const hudText = (size: number): React.CSSProperties => ({
   fontFamily: FONT, fontWeight: 900, fontSize: size, color: C.white, WebkitTextStroke: `9px ${C.ink}`, paintOrder: "stroke fill", whiteSpace: "nowrap",
 });
@@ -64,7 +74,7 @@ export const MoveGuide: React.FC<{ t: number; beat: number; actions: Action[]; v
           }}
         >
           <div style={{ display: "flex", flexShrink: 0, transform: `translate(${dx * nudge}px, ${dy * nudge}px)` }}>
-            {look.angle === null ? <span style={{ fontSize: 66, lineHeight: 1, fontFamily: "'Segoe UI Emoji'" }}>👊</span> : <Arrow angle={look.angle} size={66} />}
+            {look.angle === null ? <Fist size={66} /> : <Arrow angle={look.angle} size={66} />}
           </div>
           <span style={hudText(54)}>{look.label}</span>
         </div>

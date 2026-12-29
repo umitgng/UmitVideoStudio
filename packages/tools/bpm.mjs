@@ -4,12 +4,12 @@
 //   npm run vs -- bpm path/to/song.mp3
 // Method: onset strength (rise in low-band and full-band energy), autocorrelation for the tempo,
 // then a fine grid search over tempo and phase that maximises onset energy on the beat grid.
-import { spawnSync } from "node:child_process";
 import { existsSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { readConfig, writeConfig } from "./lib/config.mjs";
+import { remotion } from "./lib/remotion.mjs";
 import { videoDir } from "./lib/public.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
@@ -23,7 +23,7 @@ const opt = (n, d) => Number(args.find((a) => a.startsWith(`--${n}=`))?.split("=
 const MIN_BPM = opt("min", 80);
 const MAX_BPM = opt("max", 180);
 
-let audioFile = target;
+let audioFile = path.resolve(target);
 let configFile;
 if (!/\.(mp3|wav|m4a|ogg|flac)$/i.test(target)) {
   const dir = path.join(ROOT, "channels", videoDir(target));
@@ -35,11 +35,7 @@ if (!/\.(mp3|wav|m4a|ogg|flac)$/i.test(target)) {
 // ---------- decode to mono 11025 Hz 16-bit WAV ----------
 const SR = 11025;
 const wav = path.join(tmpdir(), `bpm-${process.pid}.wav`);
-const r = spawnSync(`npx remotion ffmpeg -y -loglevel error -i "${audioFile}" -ac 1 -ar ${SR} -c:a pcm_s16le "${wav}"`, {
-  cwd: ROOT,
-  shell: true,
-  stdio: "inherit",
-});
+const r = remotion(["ffmpeg", "-y", "-loglevel", "error", "-i", audioFile, "-ac", "1", "-ar", String(SR), "-c:a", "pcm_s16le", wav]);
 if (r.status !== 0) process.exit(1);
 const buf = readFileSync(wav);
 rmSync(wav);

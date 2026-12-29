@@ -34,7 +34,7 @@ export const storyClipsSchema = z.object({
   ),
   /** Spoken words with their first and last frame; `line` numbers the sentence, so captions never mix two sentences. */
   words: z.array(z.object({ text: z.string(), from: z.number(), to: z.number(), line: z.number() })),
-  /** On-screen lines that are not spoken. */
+  /** On-screen lines that are not spoken; from and to in seconds. */
   texts: z.array(z.object({ from: z.number(), to: z.number(), text: z.string(), kind: z.enum(["caption", "title"]), /** second each title line appears */ at: z.array(z.number()).optional() })).default([]),
 });
 export type StoryClipsProps = z.infer<typeof storyClipsSchema>;
