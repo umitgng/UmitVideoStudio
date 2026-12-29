@@ -1,0 +1,12 @@
+{
+  "name": "umitvideostudio",
+  "description": "Make YouTube videos with an AI agent, from the idea to the upload.",
+  "owner": { "name": "umitgng" },
+  "plugins": [
+    {
+      "name": "umit-video-studio",
+      "source": "./plugin",
+      "description": "Sets up UmitVideoStudio on your computer and leads you from an idea to a finished YouTube video: stories, songs, dances and 3D runs."
+    }
+  ]
+}

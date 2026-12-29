@@ -31,10 +31,16 @@ export const phrases = (words: Word[]): Word[][] => {
 
 const look: React.CSSProperties = { fontFamily: TEXT_FONT, fontWeight: 600, fontSize: 54, lineHeight: 1.25, color: "#fff", textAlign: "center", textShadow: "0 2px 6px rgba(0,0,0,.85), 0 0 22px rgba(0,0,0,.6)" };
 // Shorts safe area: above the title row, left of the buttons
-const place: React.CSSProperties = { position: "absolute", left: 130, right: 170, top: "70.5%", textWrap: "balance" };
+const portrait: React.CSSProperties = { position: "absolute", left: 130, right: 170, top: "70.5%", textWrap: "balance" };
+const landscape: React.CSSProperties = { position: "absolute", left: 260, right: 260, bottom: 84, textWrap: "balance" };
+const usePlace = () => {
+  const { width, height } = useVideoConfig();
+  return width > height ? landscape : portrait;
+};
 
 export const Captions: React.FC<{ words: Word[] }> = ({ words }) => {
   const f = useCurrentFrame();
+  const place = usePlace();
   const all = React.useMemo(() => phrases(words), [words]);
   const i = all.findIndex((g, j) => f >= g[0].from - 3 && f < Math.min(g[g.length - 1].to + 14, all[j + 1] ? all[j + 1][0].from - 3 : Infinity));
   if (i < 0) return null;
@@ -48,7 +54,8 @@ export const Captions: React.FC<{ words: Word[] }> = ({ words }) => {
 };
 
 export const ScreenText: React.FC<StoryClipsProps["texts"][number]> = ({ from, to, text, kind, at }) => {
-  const { fps } = useVideoConfig();
+  const { fps, width, height } = useVideoConfig();
+  const place = usePlace();
   const t = useCurrentFrame() / fps;
   if (t < from || t > to) return null;
   const o = interpolate(t, [from, from + 0.5, to - 0.3, to], [0, 1, 1, 0]);
@@ -56,7 +63,7 @@ export const ScreenText: React.FC<StoryClipsProps["texts"][number]> = ({ from, t
   const grow = interpolate(t, [from, to], [0, 1]);
   return (
     <AbsoluteFill style={{ justifyContent: "center", alignItems: "center", opacity: o, background: "radial-gradient(ellipse 90% 34% at 50% 40%, rgba(0,0,0,.62), transparent)" }}>
-      <div style={{ fontFamily: STORY_FONT, fontWeight: 700, color: "#ffe9c4", fontSize: 104, lineHeight: 1.12, textAlign: "center", letterSpacing: 4 + grow * 5, transform: `translateY(-190px) scale(${1 + grow * 0.04})`, textShadow: "0 4px 14px rgba(0,0,0,.9), 0 0 60px rgba(255,160,60,.45)" }}>
+      <div style={{ fontFamily: STORY_FONT, fontWeight: 700, color: "#ffe9c4", fontSize: 104, lineHeight: 1.12, textAlign: "center", letterSpacing: 4 + grow * 5, transform: `translateY(${width > height ? -60 : -190}px) scale(${1 + grow * 0.04})`, textShadow: "0 4px 14px rgba(0,0,0,.9), 0 0 60px rgba(255,160,60,.45)" }}>
         {text.split("\n").map((l, i) => <div key={l} style={{ opacity: at ? interpolate(t, [at[i], at[i] + 0.45], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) : 1 }}>{l}</div>)}
       </div>
     </AbsoluteFill>

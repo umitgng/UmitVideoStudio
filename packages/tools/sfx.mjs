@@ -4,7 +4,8 @@
 // The download is copied to raw/ untouched; the cleaned copy (trimmed, levelled, 48 kHz wav) is what films use.
 import fs from "node:fs";
 import path from "node:path";
-import { LIB, clean, readIndex, samples, writeIndex, writeWav } from "./lib/sfx.mjs";
+import { readAudio, writeWav } from "./lib/audio.mjs";
+import { LIB, clean, readIndex, writeIndex } from "./lib/sfx.mjs";
 
 const [cmd = "list", ...rest] = process.argv.slice(2);
 const opt = Object.fromEntries(rest.filter((a) => a.startsWith("--")).map((a) => { const [k, ...v] = a.slice(2).split("="); return [k, v.join("=") || true]; }));
@@ -20,7 +21,7 @@ if (cmd === "list") {
   if (!/^[a-z0-9-]+$/.test(opt.name ?? "")) stop("--name= is needed (a-z, 0-9, dashes)");
   if (index[opt.name] && !opt.replace) stop(`"${opt.name}" is already in the library (--replace writes over it)`);
   const SR = 48000, kind = opt.kind ?? "hit", raw = `raw/${opt.name}${path.extname(arg).toLowerCase()}`, file = `${opt.name}.wav`;
-  const { y, hit } = clean(samples(arg, SR), SR, { kind, from: +(opt.from ?? 0), to: +(opt.to ?? Infinity) });
+  const { y, hit } = clean(readAudio(arg, SR), SR, { kind, from: +(opt.from ?? 0), to: +(opt.to ?? Infinity) });
   fs.mkdirSync(path.join(LIB, "raw"), { recursive: true });
   fs.copyFileSync(arg, path.join(LIB, raw));
   writeWav(path.join(LIB, file), y, SR);

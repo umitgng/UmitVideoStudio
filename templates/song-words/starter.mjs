@@ -1,7 +1,7 @@
 import { MOON, STAR, SUN } from "../../packages/tools/lib/art.mjs";
 
 export default async ({ tune, picture }) => {
-  tune("song.wav", 12, [[1, [72, 76, 79, 76]], [3, [74, 77, 81, 77]], [5, [76, 79, 84, 79]], [7, [79, 76, 72, 72]]]);
+  tune("song.wav", 12, { phrases: [[1, [72, 76, 79, 76]], [3, [74, 77, 81, 77]], [5, [76, 79, 84, 79]], [7, [79, 76, 72, 72]]] });
   await Promise.all([picture("images/sun.png", SUN), picture("images/star.png", STAR), picture("images/moon.png", MOON)]);
   return {
     audio: "song.wav",

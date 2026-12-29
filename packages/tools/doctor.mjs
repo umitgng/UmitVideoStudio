@@ -55,7 +55,7 @@ try {
 // render browser, ffmpeg, Whisper
 const shell = path.join(root, "node_modules", ".remotion", "chrome-headless-shell");
 if (fs.existsSync(shell)) ok("render browser (chrome-headless-shell) present");
-else warn("render browser not downloaded yet: the first render downloads it (about 100 MB)");
+else warn("render browser not downloaded yet: the first render downloads it (about 130 MB)");
 if (hasFfmpeg()) {
   const v = run(local.ffmpeg, ["-hide_banner", "-version"]).stdout.split("\n")[0];
   const filters = run(local.ffmpeg, ["-hide_banner", "-filters"]).stdout;

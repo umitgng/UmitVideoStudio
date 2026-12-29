@@ -26,6 +26,25 @@ jobs:
       - run: npm run vs -- smoke
       - run: npm run vs -- render example-001-hello-sun
       - run: npm run vs -- bpm example-001-hello-sun
+      # a told story the way the guide makes one: plan, script, the computer's voice, captions, music, mix, draft
+      - run: sudo apt-get install -y -qq espeak-ng
+        if: runner.os == 'Linux'
+      - name: a told story
+        shell: bash
+        run: |
+          vs() { npm run -s vs -- "$@"; }
+          vs plan new trial/001-lamp "a lamp that waits for the evening"
+          vs plan trial-001-lamp yes idea "15 s, upright, story-clips, English"
+          printf '# The Lamp\n\nAll day long the little lamp waits for the evening.\n[pause]\nThen the sun goes down, and somebody says: how good that you are here.\n' > channels/trial/001-lamp/script.md
+          vs new trial/001-lamp --template=story-clips
+          vs voice --list
+          vs voice trial-001-lamp
+          vs words trial-001-lamp --apply
+          vs tune trial-001-lamp --mood=calm
+          node -e 'const f="channels/trial/001-lamp/video.json",fs=require("fs"),c=JSON.parse(fs.readFileSync(f));c.sound.music="music.wav";fs.writeFileSync(f,JSON.stringify(c))'
+          vs mix trial-001-lamp
+          vs render trial-001-lamp
+          test -f out/trial/_drafts/001-lamp.mp4
       - run: npm run vs -- doctor
         if: always()
       - uses: actions/upload-artifact@v7

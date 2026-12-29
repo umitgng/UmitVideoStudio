@@ -4,6 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { readConfig } from "./config.mjs";
 import { root } from "./local.mjs";
+import { outputFile } from "./plan.mjs";
 
 const channels = path.join(root, "channels");
 
@@ -26,7 +27,7 @@ export const listVideos = () =>
 /** The finished film a command means by `arg`, a video id or a file: { file, video? }. It may not exist yet. */
 export const finishedFilm = (arg) => {
   const video = listVideos().find((v) => v.id === arg);
-  return video ? { file: path.join(root, "out", video.channel, `${video.name}.mp4`), video } : { file: arg };
+  return video ? { file: path.join(root, outputFile(video.id)), video } : { file: arg };
 };
 
 // lab compositions: the ids listed in templates/*/index.ts `labs`

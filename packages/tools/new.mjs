@@ -34,8 +34,8 @@ if (from && !source) usage(`No video "${from}".`);
 if (template && !templates.includes(template)) usage(`No template "${template}".`);
 
 const dir = path.join(root, "channels", channel, name);
-if (fs.existsSync(dir)) {
-  console.error(`${path.relative(root, dir)} already exists.`);
+if (fs.existsSync(path.join(dir, "video.json"))) {
+  console.error(`${path.relative(root, dir)} already has a video.json.`);
   process.exit(1);
 }
 const clash = videos.find((v) => v.id.startsWith(`${channel}-${name.slice(0, 3)}-`));

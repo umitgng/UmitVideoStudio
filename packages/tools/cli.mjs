@@ -22,14 +22,22 @@ const GROUPS = {
     sheet: ["sheet.mjs", "a finished film at a glance, one frame per scene: sheet <id|file.mp4> [--count=12] [--at=4.2,9]"],
     smoke: ["smoke.mjs", "one frame of every video, compared with last time: smoke [channel|id] [--accept]"],
   },
-  timing: {
+  guide: {
+    plan: ["plan.mjs", 'the stages of a video and what was agreed: plan | plan new <channel>/<no-name> "idea" | plan <id> yes <stage> "..."'],
+  },
+  sound: {
+    voice: ["voice.mjs", "a free trial voice: the computer reads script.md: voice <id> [--lang=tr] | voice --list"],
+    words: ["words.mjs", "when is each word said? puts script.md on the recording: words <id> [--lang=tr] [--apply]"],
+    tune: ["tune.mjs", "music made by code: tune <id> [--mood=happy|calm|night] [--seconds=60]"],
+    sfx: ["sfx.mjs", "sound library: sfx list [word] | sfx add <file> --name= --prompt= [--tags] [--kind=hit|bed]"],
+    mix: ["mix.mjs", "voice, music and effects into one sound at -14 LUFS: mix <id>"],
     bpm: ["bpm.mjs", "tempo and first beat of a song: bpm <id> [--apply]"],
     transcribe: ["transcribe.mjs", "lyric times with Whisper (optional install): transcribe <id> [--apply] [--lang tr]"],
   },
   media: {
+    draw: ["draw.mjs", "pictures and clips drawn by code: runs the draw.mjs in the video's folder: draw <id> [--again[=<file>]]"],
     "clear-bg": ["clear-bg.mjs", "remove a white, checkerboard or green background: clear-bg <image.png> [--key=green] [--trim]"],
     "to-png": ["to-png.mjs", "JPG to PNG (max 1400 px): to-png <in.jpg> <out.png> [--trim]"],
-    sfx: ["sfx.mjs", "sound library: sfx list [word] | sfx add <file> --name= --prompt= [--tags] [--kind=hit|bed]"],
     retime: ["retime.mjs", "cut, slow down and fit story clips: retime <channel>/<video> [--force]"],
   },
   upkeep: {

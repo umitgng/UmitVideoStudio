@@ -7,9 +7,15 @@
 //   --out=<file>  another output file (one video only), e.g. a draft that must not replace an approved render
 //   --keep-sound  leave the sound as mixed. Otherwise a film that is not at -14 LUFS (YouTube's level) or peaks too high is
 //                 set right after the render; the picture is not touched. Labs are left alone.
+// A video with a plan (npm run vs -- plan) goes to out/<channel>/_drafts/ until its draft has a yes, and a film that has a yes
+// moves to out/<channel>/_versions/ before a new one takes its place.
 // The project is bundled once and every video renders from that bundle. The bundle links to the media of
 // the videos being rendered (nothing is copied).
+import fs from "node:fs";
+import { readAudio } from "./lib/audio.mjs";
+import { lufs } from "./lib/loudness.mjs";
 import { hasFfmpeg, levelFilm } from "./lib/media.mjs";
+import { agreed, outputFile, readPlan } from "./lib/plan.mjs";
 import { remotion } from "./lib/remotion.mjs";
 import { bundleDir, clearBundle, scopedPublicDir, splitId } from "./lib/public.mjs";
 import { listLabs, listVideos } from "./lib/videos.mjs";
@@ -53,12 +59,24 @@ const times = [`bundle ${bundleSec.toFixed(1)} s`];
 
 for (const id of targets) {
   const [channel, name] = splitId(id);
-  const outFile = outOverride ?? `out/${channel}/${name}.mp4`;
+  const isLab = id.startsWith("lab-");
+  const outFile = outOverride ?? (isLab ? `out/${channel}/${name}.mp4` : outputFile(id));
+  if (!outOverride && !isLab && agreed(readPlan(id), "film") && fs.existsSync(outFile)) {
+    // an agreed film is never overwritten
+    const old = `out/${channel}/_versions`;
+    fs.mkdirSync(old, { recursive: true });
+    let v = 1;
+    while (fs.existsSync(`${old}/${name}-v${v}.mp4`)) v++;
+    fs.renameSync(outFile, `${old}/${name}-v${v}.mp4`);
+    console.log(`the agreed film moved to ${old}/${name}-v${v}.mp4`);
+  }
   console.log(`\n== ${id} -> ${outFile} (crf ${crf})`);
   times.push(`${id} ${run(["render", bundleDir, id, outFile, `--crf=${crf}`]).toFixed(1)} s`);
   if (id.startsWith("lab-") || args.includes("--keep-sound")) continue;
   if (!hasFfmpeg()) {
-    console.log("sound not checked: no full ffmpeg (npm run vs -- doctor)");
+    const level = lufs(readAudio(outFile, 48000, 2));
+    const off = Number.isFinite(level) && Math.abs(level + 14) > 1;
+    console.log(`sound ${level.toFixed(1)} LUFS${off ? "; YouTube plays at -14, and setting it needs a full ffmpeg (docs/commands.md)" : ""}`);
     continue;
   }
   const { before, after } = levelFilm(outFile);

@@ -2,39 +2,13 @@
 //   library.json  { name: { file, raw, kind, seconds, hit, tags, prompt, source, added } }   raw/  the untouched downloads
 import fs from "node:fs";
 import path from "node:path";
-import { execFileSync } from "node:child_process";
+import { readAudio } from "./audio.mjs";
 import { root } from "./local.mjs";
-import { FFMPEG } from "./media.mjs";
 
 export const LIB = path.join(root, "channels", "_sounds");
 const INDEX = path.join(LIB, "library.json");
 export const readIndex = () => (fs.existsSync(INDEX) ? JSON.parse(fs.readFileSync(INDEX, "utf8")) : {});
 export const writeIndex = (index) => fs.writeFileSync(INDEX, JSON.stringify(index, null, 2) + "\n");
-
-/** mono samples of a sound file */
-export const samples = (file, sr = 48000) => {
-  const b = execFileSync(FFMPEG, ["-v", "error", "-i", file, "-ac", "1", "-ar", String(sr), "-f", "f32le", "-"], { maxBuffer: 1 << 29 });
-  return new Float32Array(b.buffer.slice(b.byteOffset, b.byteOffset + (b.length & ~3)));
-};
-
-/** writes mono samples as a 16-bit WAV file */
-export const writeWav = (file, x, sr = 48000) => {
-  const b = Buffer.alloc(44 + x.length * 2);
-  b.write("RIFF", 0);
-  b.writeUInt32LE(36 + x.length * 2, 4);
-  b.write("WAVEfmt ", 8);
-  b.writeUInt32LE(16, 16);
-  b.writeUInt16LE(1, 20);
-  b.writeUInt16LE(1, 22);
-  b.writeUInt32LE(sr, 24);
-  b.writeUInt32LE(sr * 2, 28);
-  b.writeUInt16LE(2, 32);
-  b.writeUInt16LE(16, 34);
-  b.write("data", 36);
-  b.writeUInt32LE(x.length * 2, 40);
-  x.forEach((q, i) => b.writeInt16LE(Math.round(Math.max(-1, Math.min(1, q)) * 32767), 44 + i * 2));
-  fs.writeFileSync(file, b);
-};
 
 const rms = (x, a, b) => {
   let s = 0;
@@ -68,7 +42,7 @@ export const openLibrary = (sr = 48000) => {
   const index = readIndex(), kept = new Map();
   const get = (name) => {
     if (!index[name]) throw new Error(`no sound "${name}" in the library: ${Object.keys(index).join(", ")}`);
-    if (!kept.has(name)) kept.set(name, samples(path.join(LIB, index[name].file), sr));
+    if (!kept.has(name)) kept.set(name, readAudio(path.join(LIB, index[name].file), sr));
     return kept.get(name);
   };
   get.hit = (name) => (get(name), index[name].hit);

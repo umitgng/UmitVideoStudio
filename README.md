@@ -1,14 +1,38 @@
 # UmitVideoStudio
 
-Make YouTube Shorts and long videos with code: songs, dances, 3D runs and narrated stories. Everything runs on your own computer, and you can work on it together with an AI coding agent such as Claude Code.
+Make YouTube Shorts and long videos together with an AI agent such as Claude Code: narrated stories, songs, dances and 3D runs. It leads you from the idea to the upload, builds the video on your own computer, and asks for your yes at every step. You do not need to know how to code.
 
 [Türkçe](README.tr.md)
 
-> **Early version.** The templates and tools below work today. The part that will lead a complete beginner from an idea to a published video is being written; see the [roadmap](docs/roadmap.md).
+> **Early version.** Everything below works today; what comes next is on the [roadmap](docs/roadmap.md).
 
-## Your first film
+## Start with an agent
 
-You need [Node.js](https://nodejs.org) 22 or newer. No account, no key, no payment.
+You need [Node.js](https://nodejs.org) 22 or newer, git, and [Claude Code](https://claude.com/claude-code). Type this in Claude Code:
+
+```
+/plugin install umit-video-studio --marketplace umitgng/UmitVideoStudio
+```
+
+Then say **"I want to make a YouTube video"**. It sets everything up and begins with your idea. Or clone this repository, open Claude Code in the folder and say the same. Other agents find their way through [AGENTS.md](AGENTS.md).
+
+| Stage | You get | You decide |
+|---|---|---|
+| idea | three suggestions, if you have none | what, for whom, how long |
+| words | a script or lyrics | every sentence |
+| look | the same moment in several styles | the style |
+| sound | a voice, a song, music | which one, and whether it may cost something |
+| draft | the whole film | what to change |
+| film | the finished, checked film | yes |
+| published | title, description, cover, YouTube's questions answered | you press the button |
+
+Stop whenever you like: your decisions are kept with the video, and it goes on from there.
+
+**What does it cost?** This project is free, and every step has a free way. Services such as ElevenLabs, Suno, Google Flow or fal can make more; you hear the price before anything is ordered ([what they do and cost](docs/services/README.md)). Your AI agent has a price of its own.
+
+## Or by hand
+
+Only [Node.js](https://nodejs.org) is needed. No account, no key, no payment.
 
 ```bash
 npm install
@@ -16,7 +40,7 @@ npm run vs -- example                          # writes a small example video: i
 npm run vs -- render example-001-hello-sun     # makes the film: out/example/001-hello-sun.mp4
 ```
 
-The first render downloads a small browser (about 100 MB). To watch and change the video live, run `npm run dev` and open http://localhost:3000. To see what every template does, run `npm run vs -- example --all`. If something does not work, run `npm run vs -- doctor`.
+The first render downloads a small browser (about 130 MB). To watch and change the video live, run `npm run dev` and open http://localhost:3000. To see what every template does, run `npm run vs -- example --all`. If something does not work, run `npm run vs -- doctor`.
 
 ## What is in it
 
@@ -28,11 +52,11 @@ The first render downloads a small browser (about 100 MB). To watch and change t
 | `arcade-runner` | an arcade game run with levels and coins | song, a clip per level, pictures |
 | `sky-dance` | a flight over the clouds, letters and freeze dance | song |
 | `stage-dance` | a 3D crew dancing on a stage | song (free KayKit models if you like) |
-| `story-clips` | a narrated story from short clips, with captions | narration mix, clips |
+| `story-clips` | a narrated story from short clips, with captions | a voice (or the computer's, for a draft), pictures or clips |
 
-Around them: tempo measuring, frame checks before rendering, a check of the finished film (loudness, frozen or black picture, the opening of a Short), a one-page view of a whole film, background removal and a sound library.
+Around them: captions timed to a recorded voice, mixing voice and music, music and pictures made by code, tempo measuring, frame checks before rendering, a check of the finished film (loudness, frozen or black picture, the opening of a Short), a one-page view of a whole film, background removal and a sound library.
 
-- [Commands](docs/commands.md) · [Templates and video.json](docs/templates.md) · [Craft notes](docs/craft.md) · [Roadmap](docs/roadmap.md)
+- [The guide](docs/guide/README.md) · [Commands](docs/commands.md) · [Templates and video.json](docs/templates.md) · [Craft notes](docs/craft.md) · [Roadmap](docs/roadmap.md)
 
 ## Your files stay yours
 

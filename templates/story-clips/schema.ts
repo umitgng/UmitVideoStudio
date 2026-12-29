@@ -10,7 +10,19 @@ export const storyClipsSchema = z.object({
   assetDir: z.string(),
   audio: z.string(),
   durationInFrames: z.number().int(),
+  /** "landscape" makes a 1920x1080 film */
+  orientation: z.enum(["portrait", "landscape"]).default("portrait"),
   rawDir: z.string().optional(),
+  /** What `npm run vs -- mix` puts together into `audio`: files in the video's folder, times in seconds, levels in dB against the voice. */
+  sound: z
+    .object({
+      voice: z.string().optional(),
+      voiceAt: z.number().min(0).default(0.5),
+      music: z.string().optional(),
+      musicLevel: z.number().default(-18),
+      effects: z.array(z.object({ file: z.string(), at: z.number().min(0), level: z.number().default(-8) })).default([]),
+    })
+    .optional(),
   shots: z.array(
     z.object({
       id: z.string(),
