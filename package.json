@@ -1,0 +1,39 @@
+{
+  "name": "umit-video-studio",
+  "version": "0.1.0",
+  "license": "MIT",
+  "private": true,
+  "description": "From an idea to a finished YouTube Short or long video, made with code: Remotion templates, 3D scenes and the tools around them.",
+  "author": "umitgng",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "dev": "node packages/tools/studio.mjs",
+    "vs": "node packages/tools/cli.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@fontsource/press-start-2p": "5.3.1",
+    "@react-three/drei": "10.7.9",
+    "@react-three/fiber": "9.8.2",
+    "@react-three/postprocessing": "3.2.2",
+    "@remotion/bundler": "4.0.551",
+    "@remotion/cli": "4.0.551",
+    "@remotion/media-utils": "4.0.551",
+    "@remotion/renderer": "4.0.551",
+    "@remotion/three": "4.0.551",
+    "postprocessing": "6.39.6",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.551",
+    "sharp": "0.35.6",
+    "three": "0.187.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.12",
+    "@types/react": "19.3.4",
+    "@types/three": "0.187.0",
+    "typescript": "7.1.2"
+  },
+  "overrides": { "sharp": "$sharp" }
+}

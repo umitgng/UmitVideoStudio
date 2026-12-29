@@ -1,0 +1,53 @@
+// One entry for every tool:   npm run vs -- <command> [args]      npm run vs -- help
+// Each command is a script in this folder.
+import { spawnSync } from "node:child_process";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const here = path.dirname(fileURLToPath(import.meta.url));
+
+const GROUPS = {
+  setup: {
+    doctor: ["doctor.mjs", "is this computer ready? checks Node, packages, browser, ffmpeg, videos"],
+    example: ["example.mjs", "write a small example video (its own tune and pictures, made by code)"],
+    studio: ["studio.mjs", "open the live preview at http://localhost:3000 (also: npm run dev)"],
+    link: ["link.mjs", "keep videos and films outside this folder (videostudio.local.json)"],
+  },
+  videos: {
+    list: ["list.mjs", "videos with their templates, and lab experiments"],
+    new: ["new.mjs", "new video folder from a similar one: new <channel>/<no-name> --from=<video-id>"],
+    render: ["render.mjs", "make the film, sound set to -14 LUFS: render <id|channel> [--crf=21] [--out=file] [--keep-sound]"],
+    frames: ["frames.mjs", 'look at frames before rendering: frames <id> "0-359:30" [--scale] [--reuse]'],
+    qa: ["qa.mjs", "check a finished film: loudness, frozen or black picture, a Short's opening: qa <id|file.mp4>"],
+    sheet: ["sheet.mjs", "a finished film at a glance, one frame per scene: sheet <id|file.mp4> [--count=12] [--at=4.2,9]"],
+    smoke: ["smoke.mjs", "one frame of every video, compared with last time: smoke [channel|id] [--accept]"],
+  },
+  timing: {
+    bpm: ["bpm.mjs", "tempo and first beat of a song: bpm <id> [--apply]"],
+    transcribe: ["transcribe.mjs", "lyric times with Whisper (optional install): transcribe <id> [--apply] [--lang tr]"],
+  },
+  media: {
+    "clear-bg": ["clear-bg.mjs", "remove a white, checkerboard or green background: clear-bg <image.png> [--key=green] [--trim]"],
+    "to-png": ["to-png.mjs", "JPG to PNG (max 1400 px): to-png <in.jpg> <out.png> [--trim]"],
+    sfx: ["sfx.mjs", "sound library: sfx list [word] | sfx add <file> --name= --prompt= [--tags] [--kind=hit|bed]"],
+    retime: ["retime.mjs", "cut, slow down and fit story clips: retime <channel>/<video> [--force]"],
+  },
+  upkeep: {
+    clean: ["clean.mjs", "list (and with --apply delete) what can be made again; list unused media"],
+  },
+};
+const COMMANDS = Object.assign({}, ...Object.values(GROUPS));
+
+const [cmd, ...args] = process.argv.slice(2);
+if (!cmd || cmd === "help" || cmd === "--help" || !COMMANDS[cmd]) {
+  if (cmd && !["help", "--help"].includes(cmd)) console.error(`Unknown command "${cmd}".\n`);
+  console.log("npm run vs -- <command> [args]\n");
+  for (const [group, cmds] of Object.entries(GROUPS)) {
+    console.log(group);
+    for (const [name, [, text]] of Object.entries(cmds)) console.log(`  ${name.padEnd(11)} ${text}`);
+  }
+  process.exit(cmd && !["help", "--help"].includes(cmd) ? 1 : 0);
+}
+
+const r = spawnSync(process.execPath, [path.join(here, COMMANDS[cmd][0]), ...args], { stdio: "inherit" });
+process.exit(r.status ?? 1);

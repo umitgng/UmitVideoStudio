@@ -1,0 +1,35 @@
+node_modules/
+.remotion/
+/.tools/
+
+# Your videos, films and raw files stay on your computer. No trailing slash: they may also be links (npm run vs -- link).
+/channels
+/out
+/inbox
+
+# Only code goes to git, never media or models
+*.mp3
+*.wav
+*.m4a
+*.mp4
+*.mov
+*.webm
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.gif
+*.glb
+*.gltf
+*.bin
+*.fbx
+*.zip
+
+# Settings and keys of this computer
+*.local.*
+!videostudio.local.example.json
+.env
+.env.*
+
+whisper.json
+.playwright-mcp/

@@ -1,0 +1,26 @@
+# LF in the repository and in the working tree on every OS.
+* text=auto eol=lf
+
+# Windows scripts keep CRLF.
+*.ps1 text eol=crlf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Media and models never go to git (.gitignore); marked binary so a forced add is never altered.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.gif binary
+*.mp3 binary
+*.wav binary
+*.m4a binary
+*.mp4 binary
+*.mov binary
+*.webm binary
+*.glb binary
+*.bin binary
+*.fbx binary
+*.zip binary
+*.woff binary
+*.woff2 binary

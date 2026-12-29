@@ -1,0 +1,118 @@
+// Pixel art for the phonics letters (8x8 lowercase) and their pictures (12x12). "." is transparent.
+
+export const LETTERS: Record<string, string[]> = {
+  c: ["........", "..xxxx..", ".xx..xx.", ".xx.....", ".xx.....", ".xx..xx.", "..xxxx..", "........"],
+  e: ["........", "..xxxx..", ".xx..xx.", ".xxxxxx.", ".xx.....", ".xx...x.", "..xxxx..", "........"],
+  h: [".xx.....", ".xx.....", ".xxxxx..", ".xx..xx.", ".xx..xx.", ".xx..xx.", ".xx..xx.", "........"],
+  r: ["........", ".xx.xxx.", ".xxx..x.", ".xx.....", ".xx.....", ".xx.....", ".xx.....", "........"],
+  m: ["........", "xxx.xx..", "xx.x.xx.", "xx.x.xx.", "xx.x.xx.", "xx.x.xx.", "xx.x.xx.", "........"],
+  d: [".....xx.", ".....xx.", "..xxxxx.", ".xx..xx.", ".xx..xx.", ".xx..xx.", "..xxxxx.", "........"],
+};
+
+/** Each letter has its own colour: the card, the shelf slot and the picture tile. */
+export const LETTER_COLOR: Record<string, string> = { c: "#ff8a1f", e: "#e8b400", h: "#2fbf5a", r: "#ff4fa3", m: "#2b9cff", d: "#9b6bff" };
+
+export const ICONS: Record<string, { rows: string[]; palette: Record<string, string> }> = {
+  cat: {
+    palette: { o: "#ffb347", k: "#2a1a10", p: "#ff7aa0", w: "#fff1d6" },
+    rows: [
+      "o..........o",
+      "oo........oo",
+      "opo......opo",
+      "oooooooooooo",
+      "oooooooooooo",
+      "ookkooookkoo",
+      "ookkooookkoo",
+      "wwoooppoooww",
+      "oooookkooooo",
+      "wwoookkoooww",
+      ".oooooooooo.",
+      "..oooooooo..",
+    ],
+  },
+  egg: {
+    palette: { w: "#fff0cc", s: "#ffffff", b: "#e8c98a" },
+    rows: [
+      "....wwww....",
+      "...wwwwww...",
+      "..wwwwwwww..",
+      "..wswwwwww..",
+      ".wwswwwwwww.",
+      ".wwwwwwwwww.",
+      ".wwwwwwwwww.",
+      ".wwwwwwwwbw.",
+      ".wwwwwwwwbw.",
+      "..wwwwwwbw..",
+      "...wwwwww...",
+      "....wwww....",
+    ],
+  },
+  hat: {
+    palette: { k: "#2a1a4a", r: "#ff3355", h: "#5a3f9a" },
+    rows: [
+      "............",
+      "...kkkkkk...",
+      "...khkkkk...",
+      "...khkkkk...",
+      "...kkkkkk...",
+      "...kkkkkk...",
+      "...rrrrrr...",
+      "...kkkkkk...",
+      "kkkkkkkkkkkk",
+      ".kkkkkkkkkk.",
+      "............",
+      "............",
+    ],
+  },
+  rabbit: {
+    palette: { w: "#eeeaf6", p: "#ff9ec4", k: "#2a1a10" },
+    rows: [
+      "..ww..ww....",
+      "..wp..wp....",
+      "..wp..wp....",
+      "..ww..ww....",
+      ".wwwwwwww...",
+      ".wkwwwwkw...",
+      ".wwwppwww...",
+      ".wwwwwwww...",
+      "..wwwwww..w.",
+      ".wwwwwwwwww.",
+      ".wwwwwwwww..",
+      "..ww...ww...",
+    ],
+  },
+  moon: {
+    palette: { y: "#ffe27a", o: "#f5c242" },
+    rows: [
+      "....yyyy....",
+      "..yyyyo.....",
+      ".yyyyo......",
+      ".yyyo.......",
+      "yyyyo.......",
+      "yyyyo.......",
+      "yyyyo.......",
+      "yyyyo.......",
+      ".yyyo.......",
+      ".yyyyo......",
+      "..yyyyyo....",
+      "....yyyy....",
+    ],
+  },
+  dog: {
+    palette: { n: "#c98a3e", d: "#6b3f12", k: "#1e120a", p: "#ff7aa0" },
+    rows: [
+      "dd.nnnnn.dd.",
+      "ddnnnnnnnddd",
+      "ddnnnnnnnndd",
+      "ddnknnnnkndd",
+      ".dnnnnnnnnd.",
+      "..nnnkknnn..",
+      "..nnnkknnn..",
+      "..nnnnnnnn..",
+      "...nnppnn...",
+      "....nppn....",
+      "............",
+      "............",
+    ],
+  },
+};
