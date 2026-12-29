@@ -1,7 +1,7 @@
 {
   "name": "umit-video-studio",
-  "version": "0.1.0",
-  "description": "Sets up UmitVideoStudio on your computer and leads you from an idea to a finished YouTube video: stories, songs, dances and 3D runs.",
+  "version": "0.2.0",
+  "description": "Sets up UmitVideoStudio on your computer and leads you from an idea to a finished YouTube video: stories, cartoons, songs, dances and 3D runs.",
   "author": { "name": "umitgng" },
   "homepage": "https://github.com/umitgng/UmitVideoStudio",
   "repository": "https://github.com/umitgng/UmitVideoStudio",

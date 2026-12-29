@@ -11,7 +11,7 @@ import os from "node:os";
 import path from "node:path";
 import sharp from "sharp";
 import { root } from "./lib/local.mjs";
-import { FFMPEG, findCuts, probe } from "./lib/media.mjs";
+import { FFMPEG, findCuts, hasFfmpeg, probe } from "./lib/media.mjs";
 import { finishedFilm } from "./lib/videos.mjs";
 
 const args = process.argv.slice(2);
@@ -24,6 +24,11 @@ if (!arg) {
 const { file } = finishedFilm(arg);
 if (!fs.existsSync(file)) {
   console.error(`No file ${file}`);
+  process.exit(1);
+}
+
+if (!hasFfmpeg()) {
+  console.error("This page needs the free program ffmpeg: docs/commands.md says how to get it. Until then look at `frames`.");
   process.exit(1);
 }
 

@@ -57,21 +57,18 @@ const ENGLISH = [
 ];
 const OTHER = [[/sch/g, "ş"], [/ch|sh|cz|sz/g, "ş"], [/ph/g, "f"], [/qu/g, "k"], [/c(?=[eiyéè])/g, "s"], [/c/g, "k"], [/ou/g, "u"], [/ie/g, "i"], [/([bcdfgklmnprst])\1/g, "$1"]];
 
-/** The sounds of a written word, as class letters; empty for a word without letters or digits. */
-export const soundsOf = (word, lang = "en") => {
+/** The sounds of a written word as letters, spelled the way they are said: "phone" -> f o n */
+export const lettersOf = (word, lang = "en") => {
   let w = word.toLocaleLowerCase(lang).replace(/’/g, "'");
   w = w.replace(/\d+/g, (d) => (lang === "tr" ? turkishNumber(+d) : lang === "en" ? englishNumber(+d) : "an".repeat(d.length)));
   w = w.replace(/[а-яёєіїґ]/g, (c) => CYRILLIC[c] ?? "").replace(/[α-ως]/g, (c) => GREEK[c] ?? "");
   if (lang !== "tr") {
     for (const [re, to] of lang === "en" ? ENGLISH : OTHER) w = w.replace(re, to);
   }
-  const out = [];
-  for (const c of w) {
-    const k = CLASS[c] ?? CLASS[c.normalize("NFD")[0]];
-    if (k) out.push(k);
-  }
-  return out;
+  return [...w].map((c) => (CLASS[c] ? c : c.normalize("NFD")[0])).filter((c) => CLASS[c]);
 };
+/** The same as class letters; empty for a word without letters or digits. */
+export const soundsOf = (word, lang = "en") => lettersOf(word, lang).map((c) => CLASS[c]);
 
 /**
  * The spoken words of a script: { text, line, who? }. A line is a sentence. Left out: # headings, > notes, [stage directions],
@@ -341,7 +338,8 @@ const learn = (features, kinds) => {
 };
 
 /**
- * align(samples at 16 kHz, words of readScript) -> per word { from, to } in seconds and `doubt` (it runs over a pause, or lasts too long).
+ * align(samples at 16 kHz, words of readScript) -> per word { from, to } in seconds, `doubt` (it runs over a pause, or lasts too long) and
+ * `sounds`, the { from, to } of each of its lettersOf.
  */
 export const align = (x, words, lang = "en", rounds = 9) => {
   const { T, level, rough, features } = measure(x);
@@ -385,14 +383,18 @@ export const align = (x, words, lang = "en", rounds = 9) => {
       ),
     );
   }
-  const out = words.map(() => ({ from: -1, to: -1 }));
+  const out = words.map((_, w) => ({ from: -1, to: -1, own: sounds[w].map(() => ({ from: -1, to: -1 })) }));
   r.path.forEach((j, t) => {
     const s = r.states[j];
     if (s.i < 0) return;
     if (out[s.w].from < 0) out[s.w].from = t;
     out[s.w].to = t + 1;
+    const one = out[s.w].own[s.i];
+    if (one.from < 0) one.from = t;
+    one.to = t + 1;
   });
-  return out.map(({ from, to }, w) => {
+  const seconds = ({ from, to }) => ({ from: (from * HOP) / SR, to: (to * HOP) / SR });
+  return out.map(({ from, to, own }, w) => {
     const syllables = Math.max(1, sounds[w].filter((c) => VOWELS.has(c)).length);
     let run = 0;
     let longest = 0;
@@ -400,6 +402,6 @@ export const align = (x, words, lang = "en", rounds = 9) => {
       run = level[t] < 0.12 ? run + 1 : 0;
       longest = Math.max(longest, run);
     }
-    return { from: (from * HOP) / SR, to: (to * HOP) / SR, doubt: longest >= 18 || (to - from) / syllables > 60 };
+    return { ...seconds({ from, to }), sounds: own.map(seconds), doubt: longest >= 18 || (to - from) / syllables > 60 };
   });
 };

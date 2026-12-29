@@ -3,6 +3,7 @@
 **Made here, yours without any condition**
 - `npm run vs -- draw <id>`: pictures and simple clips from code. You write `draw.mjs` in the video's folder (the head of `packages/tools/draw.mjs` shows how). Flat, clear shapes in few colours look better than an attempt at realism: a few big forms, one light, a dark foreground.
 - 3D from code: `three-runner`, `sky-dance` and `stage-dance` need nothing but a song.
+- Cartoon people, places and moves: the `cartoon` template ([cartoon.md](../cartoon.md)), and sound effects by name (`"synth:pop"`) in every film.
 - `npm run vs -- tune <id> --mood=happy|calm|night`: music from code. Simple, but it is yours and never brings a claim.
 - The person's own voice, photos and drawings. A child's drawing as a character is worth more than any generated picture (with the parents' yes).
 

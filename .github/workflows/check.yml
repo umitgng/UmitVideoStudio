@@ -45,6 +45,16 @@ jobs:
           vs mix trial-001-lamp
           vs render trial-001-lamp
           test -f out/trial/_drafts/001-lamp.mp4
+      - name: a cartoon with a voice
+        shell: bash
+        run: |
+          vs() { npm run -s vs -- "$@"; }
+          vs new trial/002-toaster --template=cartoon
+          printf 'PIP: Luna, I fixed the toaster!\nLUNA: Great, what are those?\nPIP: Those are the parts I did not need.\nOTTO: And why is my toast on the moon?\n' > channels/trial/002-toaster/script.md
+          vs voice trial-002-toaster
+          vs words trial-002-toaster --apply
+          vs mix trial-002-toaster
+          vs frames trial-002-toaster "30,90,150,210"
       - run: npm run vs -- doctor
         if: always()
       - uses: actions/upload-artifact@v7

@@ -1,6 +1,6 @@
 # UmitVideoStudio
 
-Claude Code gibi bir yapay zekâ yardımcısıyla birlikte YouTube Shorts ve uzun video yap: anlatımlı hikâye, şarkı, dans, 3B koşu. Seni fikirden yayına kadar götürür, videoyu kendi bilgisayarında yapar ve her adımda onayını bekler. Kod bilmen gerekmez.
+Claude Code gibi bir yapay zekâ yardımcısıyla birlikte YouTube Shorts ve uzun video yap: anlatımlı hikâye, konuşan çizgi film, şarkı, dans, 3B koşu. Seni fikirden yayına kadar götürür, videoyu kendi bilgisayarında yapar ve her adımda onayını bekler. Kod bilmen gerekmez.
 
 [English](README.md)
 
@@ -53,10 +53,11 @@ npm run vs -- render example-001-hello-sun     # filmi çıkarır: out/example/0
 | `sky-dance` | bulutların üstünde uçuş, harfler, donma dansı | şarkı |
 | `stage-dance` | sahnede dans eden 3B ekip | şarkı (istersen ücretsiz KayKit modelleri) |
 | `story-clips` | kısa kliplerle anlatılan, altyazılı hikâye | seslendirme (taslak için bilgisayarın sesi de olur), resim ya da klip |
+| `cartoon` | 3B mekânlarda hareket eden ve konuşan çizgi karakterler, dudaklar sese oturur | seslendirme; karakterler, mekânlar ve efektler hazır gelir |
 
-Yanlarında: seslendirmeye oturan altyazı, ses ve müzik karıştırma, kodla üretilen müzik ve resim, tempo ölçümü, çıktıdan önce kare kontrolü, bitmiş film kontrolü (ses seviyesi, donmuş ya da siyah görüntü, Shorts açılışı), filmin tek sayfalık özeti, arka plan temizleme ve ses kitaplığı.
+Yanlarında: seslendirmeye oturan altyazı, ses ve müzik karıştırma, kodla üretilen müzik, ses efekti ve resim, tempo ölçümü, çıktıdan önce kare kontrolü, bitmiş film kontrolü (ses seviyesi, donmuş ya da siyah görüntü, Shorts açılışı), filmin tek sayfalık özeti, arka plan temizleme ve ses kitaplığı.
 
-Ayrıntılı belgeler İngilizce: [rehber](docs/guide/README.md) · [komutlar](docs/commands.md) · [şablonlar](docs/templates.md) · [zanaat notları](docs/craft.md) · [yol haritası](docs/roadmap.md)
+Ayrıntılı belgeler İngilizce: [rehber](docs/guide/README.md) · [komutlar](docs/commands.md) · [şablonlar](docs/templates.md) · [çizgi film](docs/cartoon.md) · [zanaat notları](docs/craft.md) · [yol haritası](docs/roadmap.md)
 
 ## Dosyaların sende kalır
 

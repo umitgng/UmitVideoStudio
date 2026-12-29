@@ -11,9 +11,9 @@ Three ways, and every need has a free one. Suggest **one** that fits the person'
 | **Voice** | their own voice; `voice <id>` for drafts only | [ElevenLabs](elevenlabs.md) | ElevenLabs website |
 | **Song with singing** | – | [ElevenLabs](elevenlabs.md) music | [Suno](suno.md) |
 | **Music without words** | `tune <id> --mood=calm` | ElevenLabs music | Suno, [free libraries](free.md) |
-| **Sound effects** | – | ElevenLabs | [free libraries](free.md) |
+| **Sound effects** | `"synth:boing"` and others in `mix` ([list](../cartoon.md)) | ElevenLabs | [free libraries](free.md) |
 | **Pictures** | `draw <id>`: drawn by code; 3D from code | [fal](fal.md) | [Google Flow](flow.md), [free libraries](free.md) |
-| **Clips** | camera moves over a still picture; `three-runner` and the dance templates | fal (Seedance, Kling) | Google Flow |
+| **Clips** | camera moves over a still picture; `three-runner` and the dance templates; `cartoon` for talking people | fal (Seedance, Kling) | Google Flow |
 
 ## Rules
 - Prices, free amounts and rights change often. Each card says when it was checked. **Older than two months: read the linked pages again** before you name a price or a right, and correct the card.

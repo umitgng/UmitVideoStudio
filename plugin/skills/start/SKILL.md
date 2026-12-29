@@ -1,6 +1,6 @@
 ---
 name: start
-description: Sets up UmitVideoStudio and leads a person from an idea to a finished YouTube video (Short or long - story, song, dance, 3D run), or goes on with one that was started. Use it when someone wants to make a YouTube video and has no video project open, asks for UmitVideoStudio, or wants to go on with a video made with it.
+description: Sets up UmitVideoStudio and leads a person from an idea to a finished YouTube video (Short or long - story, cartoon, song, dance, 3D run), or goes on with one that was started. Use it when someone wants to make a YouTube video and has no video project open, asks for UmitVideoStudio, or wants to go on with a video made with it.
 ---
 
 UmitVideoStudio is a folder with templates, tools and a guide. This skill finds it, or sets it up, and hands over to its guide. Speak the person's language and explain in plain words.

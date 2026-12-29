@@ -4,7 +4,8 @@
 //   "sound": { "voice": "voice.mp3", "voiceAt": 0.5, "music": "music.wav", "musicLevel": -18, "effects": [{ "file": "door.wav", "at": 4.2, "level": -8 }] }
 //     voiceAt     second the recording starts
 //     musicLevel  dB under the voice while it speaks; in the pauses the music comes up by 6 dB
-//     effects     `at` in seconds, `level` in dB against the voice; "sounds:<name>" takes one from your sound library
+//     effects     `at` in seconds, `level` in dB against the voice; "sounds:<name>" takes one from your sound library,
+//                 "synth:<name>" one made here by code (lib/synth.mjs): boing, whoosh, pop, thunk, slap, splat, cheer, bell...
 // Writes mix.wav at -14 LUFS, the loudness YouTube plays at, and names it as "audio" in video.json. A song that was named
 // there stays untouched next to it.
 import fs from "node:fs";
@@ -16,6 +17,7 @@ import { root } from "./lib/local.mjs";
 import { limit, lufs } from "./lib/loudness.mjs";
 import { videoDir } from "./lib/public.mjs";
 import { LIB, readIndex } from "./lib/sfx.mjs";
+import { SYNTH_NAMES, synth } from "./lib/synth.mjs";
 
 const id = process.argv[2];
 const stop = (text) => {
@@ -35,6 +37,11 @@ if ([s.voice, s.music, ...(s.effects ?? []).map((e) => e.file)].includes(audio))
 const SR = 48000;
 const db = (v) => 10 ** (v / 20);
 const load = (name) => {
+  const made = name.match(/^synth:(.+)$/)?.[1];
+  if (made) {
+    if (!SYNTH_NAMES.includes(made)) stop(`no sound "${made}" is made by code; there are: ${SYNTH_NAMES.join(", ")}`);
+    return synth(made, SR);
+  }
   const lib = name.match(/^sounds:(.+)$/)?.[1];
   if (lib && !readIndex()[lib]) stop(`"${lib}" is not in your sound library: npm run vs -- sfx list`);
   const f = lib ? path.join(LIB, readIndex()[lib].file) : path.join(dir, name);

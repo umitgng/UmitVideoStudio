@@ -41,12 +41,13 @@ Agree on: one sentence that says what happens, who watches, length, upright or w
 | They want | Template | Needs |
 |---|---|---|
 | a story, a fact, "did you know" | `story-clips` | a voice, pictures or clips |
+| a funny scene, a talk between characters | `cartoon` | a voice; everything else comes along |
 | a song with words and pictures | `song-words` | a song |
 | a 3D run whose moves follow the song | `three-runner` | a song |
 | a run through a filmed or a game world | `runner`, `arcade-runner` | a song, clips |
 | a dance, letters, freeze dance | `stage-dance`, `sky-dance` | a song |
 
-  Something else: tell them it needs a template of its own ([templates.md](../templates.md)) and is a bigger job. Talking cartoon characters are on the [roadmap](../roadmap.md), not here yet.
+  Something else: tell them it needs a template of its own ([templates.md](../templates.md)) and is a bigger job.
 - See `npm run vs -- example --all` when they want to compare.
 
 Then write it down. A video's folder begins with a three-digit number, plain letters without accents:
@@ -58,6 +59,7 @@ npm run vs -- plan stories-001-old-lamp yes idea "30 s, upright, story-clips, Tu
 ## 2. words
 Write `channels/<channel>/<no-name>/script.md`: exactly what is said or sung.
 - A story: the first sentence opens a question, every sentence changes something, the last one answers. Short spoken sentences. Write numbers as they should be spoken, if in doubt. About 2.3 words a second in English, 2 in Turkish: 30 seconds are 60 to 70 words.
+- A cartoon: who speaks stands at the beginning of the line, `PIP: ...`. Two or three people, one place, one thing that goes wrong. The last line turns it around. Read [cartoon.md](../cartoon.md) now: it says who and what is there.
 - Facts: look them up, keep the sources under `>` in the script, and say what is legend and what is known.
 - A song: a verse and a chorus that comes back, simple rhymes. For children one thing to do or learn, few words, many repeats.
 - Lines that begin with `#` or `>`, and anything in `[ ]` or `( )`, are not spoken.
@@ -70,6 +72,7 @@ Make the video: `npm run vs -- new <channel>/<no-name> --template=<name>`. It ke
 - Read [craft.md](../craft.md) before designing.
 - Where do pictures come from? [Services](../services/README.md): drawn here by code (`draw <id>`, free), from a service, or the person's own. Say it as a suggestion with the cost.
 - Before animating, show **three or four still pictures of the same moment in different styles** and let them choose. Then the main moments in the chosen style, on one page: `npm run vs -- frames <id> "0-900:90"`.
+- A cartoon: show the people next to each other in the place, then two or three other casts or moods. Change `cast` until they say yes; nothing has to be drawn or paid for.
 - A character that comes back needs one agreed picture that every later picture is made from.
 
 Write down the style in one sentence with its yes; you will need it for every later picture.
@@ -80,6 +83,7 @@ Write down the style in one sentence with its yes; you will need it for every la
   1. `npm run vs -- words <id>` puts the script on the recording. Check the `LOOK` lines, then `--apply` writes the caption times and the length.
   2. Music: `npm run vs -- tune <id> --mood=calm` (free), or their own: `"music": "music.mp3"`.
   3. `npm run vs -- mix <id>`: music goes down while the voice speaks, everything at YouTube's loudness.
+- **A cartoon:** the same three steps with all voices in one recording. Different people need different voices: the person and their family, or a service with several voices; then the takes joined in the order of the script. `words --apply` also writes the lips. Effects from code: `"synth:pop"` ([cartoon.md](../cartoon.md)).
 - **A spoken rhyme instead of a song**, when nobody sings and nothing may be paid: `song-words` with a voice works like a story. `words <id>` prints when each line is said; write these times into `cues` (`at`), one cue a line, then `tune` with `--mood=happy` and `mix`.
 - **A song:** it goes in as `song.mp3`, `"audio"` in `video.json`. `npm run vs -- bpm <id>` measures the tempo. Times of the words: by listening together in Studio (`npm run dev`), or `transcribe <id>` (a large optional download; ask first).
 - The best voice may be their own: a phone in a quiet room with a blanket over the head is enough.

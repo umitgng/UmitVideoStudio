@@ -1,6 +1,6 @@
 # UmitVideoStudio
 
-Make YouTube Shorts and long videos together with an AI agent such as Claude Code: narrated stories, songs, dances and 3D runs. It leads you from the idea to the upload, builds the video on your own computer, and asks for your yes at every step. You do not need to know how to code.
+Make YouTube Shorts and long videos together with an AI agent such as Claude Code: narrated stories, talking cartoons, songs, dances and 3D runs. It leads you from the idea to the upload, builds the video on your own computer, and asks for your yes at every step. You do not need to know how to code.
 
 [Türkçe](README.tr.md)
 
@@ -53,10 +53,11 @@ The first render downloads a small browser (about 130 MB). To watch and change t
 | `sky-dance` | a flight over the clouds, letters and freeze dance | song |
 | `stage-dance` | a 3D crew dancing on a stage | song (free KayKit models if you like) |
 | `story-clips` | a narrated story from short clips, with captions | a voice (or the computer's, for a draft), pictures or clips |
+| `cartoon` | drawn people who move and talk in 3D places, lips on the voice | a voice; people, places and effects come along |
 
-Around them: captions timed to a recorded voice, mixing voice and music, music and pictures made by code, tempo measuring, frame checks before rendering, a check of the finished film (loudness, frozen or black picture, the opening of a Short), a one-page view of a whole film, background removal and a sound library.
+Around them: captions timed to a recorded voice, mixing voice and music, music, sound effects and pictures made by code, tempo measuring, frame checks before rendering, a check of the finished film (loudness, frozen or black picture, the opening of a Short), a one-page view of a whole film, background removal and a sound library.
 
-- [The guide](docs/guide/README.md) · [Commands](docs/commands.md) · [Templates and video.json](docs/templates.md) · [Craft notes](docs/craft.md) · [Roadmap](docs/roadmap.md)
+- [The guide](docs/guide/README.md) · [Commands](docs/commands.md) · [Templates and video.json](docs/templates.md) · [Cartoons](docs/cartoon.md) · [Craft notes](docs/craft.md) · [Roadmap](docs/roadmap.md)
 
 ## Your files stay yours
 

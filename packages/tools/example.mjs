@@ -9,13 +9,20 @@ import { startFrom } from "./lib/starter.mjs";
 import { listTemplates } from "./lib/videos.mjs";
 
 const FIRST = "song-words";
-const wanted = [["001-hello-sun", FIRST]];
-if (process.argv.includes("--all")) listTemplates().filter((t) => t !== FIRST).forEach((t, i) => wanted.push([`${String(i + 2).padStart(3, "0")}-${t}`, t]));
+const channel = path.join(root, "channels", "example");
+const there = fs.existsSync(channel) ? fs.readdirSync(channel) : [];
+const wanted = [["hello-sun", FIRST]];
+if (process.argv.includes("--all")) for (const t of listTemplates()) if (t !== FIRST) wanted.push([t, t]);
 
 for (const [name, template] of wanted) {
-  const dir = path.join(root, "channels", "example", name);
-  const there = fs.existsSync(dir);
-  if (!there) await startFrom(template, dir);
-  console.log(`channels/example/${name}  ${template}${there ? "  (already there, left as it is)" : ""}`);
+  const old = there.find((d) => d.replace(/^\d+-/, "") === name);
+  // the next free number: a template that came later never takes the place of an earlier example
+  const next = Math.max(0, ...there.map((d) => parseInt(d, 10) || 0)) + 1;
+  const folder = old ?? `${String(next).padStart(3, "0")}-${name}`;
+  if (!old) {
+    await startFrom(template, path.join(channel, folder));
+    there.push(folder);
+  }
+  console.log(`channels/example/${folder}  ${template}${old ? "  (already there, left as it is)" : ""}`);
 }
-console.log(`\nNext: npm run vs -- render example-${wanted[0][0]}   or   npm run dev`);
+console.log(`\nNext: npm run vs -- render example-${there.find((d) => d.endsWith(wanted[0][0]))}   or   npm run dev`);

@@ -8,7 +8,7 @@
 // Exit code 1 when a problem is found. Nothing is changed.
 import fs from "node:fs";
 import path from "node:path";
-import { checkFilm, checkOpening } from "./lib/media.mjs";
+import { checkFilm, checkOpening, hasFfmpeg } from "./lib/media.mjs";
 import { root } from "./lib/local.mjs";
 import { finishedFilm } from "./lib/videos.mjs";
 
@@ -24,6 +24,10 @@ const expect = { freeze: 4, black: 0.5 };
 const { file, video } = finishedFilm(arg);
 if (!fs.existsSync(file)) {
   console.error(`No file ${file}${video ? "" : " (and no video with that id: npm run vs -- list)"}`);
+  process.exit(1);
+}
+if (!hasFfmpeg()) {
+  console.error("Checking a film needs the free program ffmpeg: docs/commands.md says how to get it. Until then look at `frames`.");
   process.exit(1);
 }
 if (option("freeze")) expect.freeze = Number(option("freeze"));

@@ -6,11 +6,11 @@ Videos for YouTube made with Remotion (React + TypeScript) and Node tools. Speak
 
 ## Where things are
 - `templates/<name>/`: a kind of video. `index.ts` exports `defineTemplate(...)`, settings are a zod schema in `schema.ts`. Studio finds templates and videos by itself; there is no central list to edit.
-- `packages/core/` shared parts, `packages/dance/` 3D dancers and moves, `packages/sculpt/` 3D shapes from code, `packages/tools/` the command line (`npm run vs -- <command>`).
+- `packages/core/` shared parts, `packages/dance/` 3D dancers and moves, `packages/sculpt/` 3D shapes from code, `packages/cartoon/` cartoon people and places (plain JavaScript, a pure function of the frame), `packages/tools/` the command line (`npm run vs -- <command>`).
 - `channels/<channel>/<no-name>/video.json`: one video with its song and pictures next to it. Its id is `<channel>-<no-name>`. Films go to `out/<channel>/<no-name>.mp4`. `inbox/` is where the user drops files for you.
 - A new video: `npm run vs -- new <channel>/<no-name> --template=<name>`; it renders at once, then replace the stand-in song, pictures and words.
 - Next to it `plan.json` (what was agreed, written by `plan`) and `script.md` (what is said). `me.local.json` in the root: the person's language, channel, budget.
-- `docs/`: [guide](docs/guide/README.md), [publishing](docs/guide/publish.md), [services and what they cost](docs/services/README.md), [commands](docs/commands.md), [templates and video.json](docs/templates.md), [craft](docs/craft.md) (read before designing a scene or judging a film), [roadmap](docs/roadmap.md).
+- `docs/`: [guide](docs/guide/README.md), [publishing](docs/guide/publish.md), [services and what they cost](docs/services/README.md), [commands](docs/commands.md), [templates and video.json](docs/templates.md), [cartoons](docs/cartoon.md), [craft](docs/craft.md) (read before designing a scene or judging a film), [roadmap](docs/roadmap.md).
 
 ## How to work
 1. Agree on the idea, the words and the look before building. Show a few still frames (`frames`) and get a yes before the full render.

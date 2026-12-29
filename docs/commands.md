@@ -17,9 +17,9 @@
 | `npm run vs -- sheet <id>` | the finished film on one page, a frame per scene |
 | `npm run vs -- smoke` | one frame of every video, compared with the last accepted one; run it after changing shared code |
 | `npm run vs -- voice <id>` | a free trial voice: the computer reads `script.md`; `--lang=tr`, `--name=`, `--rate=1.1`, `voice --list`. For drafts, not for publishing |
-| `npm run vs -- words <id>` | puts `script.md` on the recorded voice and shows when each sentence is said; `--apply` writes the caption times and the length into `video.json` |
+| `npm run vs -- words <id>` | puts `script.md` on the recorded voice and shows when each sentence is said; `--apply` writes the caption times and the length into `video.json`, for a cartoon also the lips |
 | `npm run vs -- tune <id> --mood=calm` | music made by code (`happy`, `calm`, `night`), as long as the video |
-| `npm run vs -- mix <id>` | voice, music and effects of `"sound"` in `video.json` into one file at YouTube's loudness |
+| `npm run vs -- mix <id>` | voice, music and effects of `"sound"` in `video.json` into one file at YouTube's loudness. `"file": "synth:boing"` is an effect made by code ([the list](cartoon.md)) |
 | `npm run vs -- bpm <id>` | tempo and first beat of the song |
 | `npm run vs -- transcribe <id>` | lyric times with Whisper (optional, a large download; the command says how) |
 | `npm run vs -- draw <id>` | pictures and clips drawn by code: runs `draw.mjs` in the video's folder; keeps what is there, `--again=<file>` draws it anew |

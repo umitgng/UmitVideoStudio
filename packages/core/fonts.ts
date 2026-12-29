@@ -33,12 +33,15 @@ const FILES: [family: string, url: string, range?: string][] = [
 ];
 const LATIN = "U+0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD";
 
+/** Resolves when every font is there: a canvas, unlike a page, is not drawn again when one arrives. */
+export let fontsReady: Promise<unknown> = Promise.resolve();
 if (typeof document !== "undefined") {
   const waiting = delayRender("Loading the fonts");
-  Promise.all(
+  fontsReady = Promise.all(
     FILES.map(async ([family, url, range]) => {
       const font = new FontFace(family, `url(${url}) format("woff2")`, { weight: "100 900", unicodeRange: range ?? LATIN });
       document.fonts.add(await font.load());
     }),
-  ).then(() => continueRender(waiting), cancelRender);
+  );
+  fontsReady.then(() => continueRender(waiting), cancelRender);
 }
